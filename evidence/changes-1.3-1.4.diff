@@ -1,0 +1,525 @@
+--- a/index.html
++++ b/index.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Cap Gestion Maroc 1.3 · Pilotage et audit</title>
++<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Cap Gestion Maroc 1.4 · Pilotage et audit</title>
+ <style>
+ *{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#142d39;font:14px Arial,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(1160px,93%);margin:auto}header{background:#102f38;color:white}nav,.row,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:17px 0}strong{font-size:21px;letter-spacing:-.8px}strong i{display:inline-block;background:#bbef87;width:6px;border-radius:2px;height:13px;transform:skew(-14deg);margin-right:3px}button,select,input{padding:10px 14px;border:1px solid #d6dfe2;border-radius:8px;font:inherit;color:inherit;background:white;cursor:pointer}button:hover{filter:brightness(.94)}nav button{background:#bdf087;color:#123536;font-weight:bold;border:0}h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 7px}p,small{color:#58717d;line-height:1.5;margin:0}section{margin:30px 0 21px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:16px}article,dialog{background:white;border:1px solid #dfe7ea;padding:21px;border-radius:15px;box-shadow:0 2px 4px #102f3805}b.big{display:block;font-size:clamp(21px,2vw,29px);letter-spacing:-.7px;margin:14px 0}em{font: bold 12px Arial;color:#08705c;background:#ddf6eb;padding:5px 7px;border-radius:5px;display:inline-block}.bad{color:#ac4029;background:#ffebe5}.charts{grid-template-columns:2fr 1fr}.charts article{min-width:0}.focus{background:#103942;color:white}.focus p,.focus small{color:#c1d8dc}.legend{font-size:12px}.legend:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:#00897c;margin-right:6px}.budget:before{background:#bbced9}#plot{height:235px;display:flex;align-items:end;gap:3%;padding:26px 0 25px;background:repeating-linear-gradient(0deg,#eaf0f1 0 1px,transparent 1px 25%);background-origin:content-box;background-clip:content-box;margin-top:12px}.bar{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:3px;position:relative;cursor:pointer;border-radius:0;padding:0;border:0;background:none}.bar:hover{background:#ecf8f6}.bar i{width:36%;max-width:36px;border-radius:4px 4px 0 0;background:#bbced9}.bar i+i{background:#00897c}.bar span,.bar small{position:absolute;bottom:-22px;font-size:11px}.track{height:9px;background:#edf2f4;border-radius:6px;overflow:hidden;margin:9px 0 18px}.track div{height:100%;background:#00897c}.track .red{background:#ef8969}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;margin-top:14px}td,th{padding:12px 9px;border-bottom:1px solid #edf1f3}th{font-size:12px;background:#f5f8fa;color:#506977}td:first-child,th:first-child{text-align:left}dialog{width:min(960px,96%);color:inherit;max-height:90vh}dialog::backdrop{background:#082d3988}input{width:115px;padding:8px;cursor:text}#edit td{padding:4px}footer{padding:18px 0 40px;color:#58717d}a{color:#007769}#note{background:#eff7f6;padding:12px;border-radius:9px;line-height:1.5}.primary{background:#006e63;color:white}#error{color:#ac4029;margin:10px 0}
+ @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}article{padding:15px}}@media(max-width:540px){.grid{gap:8px}body{font-size:13px}b.big{font-size:19px}.row{gap:7px}nav button,select,button{padding:9px}#plot{gap:1%}.bar span{font-size:9px}.bar small{font-size:9px}article{padding:12px}.grid article{min-width:0;overflow-wrap:anywhere}.grid small{display:block;margin-top:4px}}
+@@ -21,21 +21,55 @@
+ @media(max-width:540px){#backupTools>*{width:100%}#contextBar{padding:12px}}
+ @media print{#contextBar,#sourceInfo{color:black;background:white}}
+ </style>
++<style>
++header{overflow-y:auto}
++#contextBar strong,#backupTools strong{margin:0;padding:0}
++#biz,#pulse{--pine:#096859;--ink:#142e49}
++#biz .panel,#pulse{background:white;border:1px solid #dce6e9;border-radius:16px;padding:20px;margin:16px 0}
++#biz h2,#pulse h2{margin:0;font-size:18px;color:var(--ink)}
++#biz .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:14px;margin:16px 0}
++#biz label{display:grid;gap:6px;color:#425969;font-size:13px;min-width:0}
++#biz input,#biz select{width:100%;min-width:0;background:white;color:#18374c;padding:10px;border:1px solid #cbd9dd;border-radius:8px}
++#biz .actions,#pulse .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
++#biz .tabs14{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#e4eeef;border-radius:13px}
++#biz .tabs14 button{flex:1;background:transparent;border:0;color:#355064}
++#biz .tabs14 button[aria-pressed=true]{background:white;color:var(--pine);box-shadow:0 2px 5px #183b5115}
++#biz .line14{display:grid;grid-template-columns:3fr 1fr 1.4fr 1fr auto;align-items:end;gap:9px;margin:10px 0}
++#biz .sums{background:#ecf7f4;color:#10584c;padding:14px;border-radius:10px;font-weight:bold;margin:14px 0}
++#biz .msg{color:#a13921;font-weight:600;white-space:pre-wrap}
++#biz .msg.ok{color:#086353}
++#pulse .figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
++#pulse .figures div{border-left:3px solid #269985;padding-left:12px;color:#526679;overflow-wrap:anywhere}
++#pulse .figures div:nth-child(3){border-color:#db9454}
++#pulse .figures b{display:block;font-size:clamp(16px,1.6vw,23px);margin-top:7px;color:#163452}
++#pulse small,#biz small{color:#536878;line-height:1.5}
++#biz [hidden],#paper14[hidden]{display:none!important}
++#biz td,#biz th{text-align:left}
++#biz td.num,#biz th.num{text-align:right}
++#paper14{background:white;max-width:860px;margin:auto;padding:26px;overflow-wrap:anywhere}
++#paper14 table{white-space:normal}
++#paper14 td,#paper14 th{padding:10px 5px}
++#paper14 .head14{border-bottom:3px solid #0a7062;padding-bottom:20px;display:flex;justify-content:space-between;align-items:start;gap:20px}
++#paper14 .foot14{text-align:right;font-size:16px;line-height:1.7}
++#paper14 tr{break-inside:avoid}
++@media(max-width:780px){#pulse .figures{grid-template-columns:1fr 1fr}#biz .line14{grid-template-columns:1fr 1fr}#biz .line14 label:first-child{grid-column:1/-1}#biz .panel,#pulse{padding:13px}}
++@media print{body.invoice14>*:not(#paper14){display:none!important}body.invoice14 #paper14{display:block!important;width:100%;max-width:none;padding:0}body.invoice14{margin:0!important;padding:0!important;background:white}#paper14 thead{display:table-header-group}#paper14 .foot14{break-inside:avoid}}
++</style>
+ <header><nav><strong><i></i><i style="height:19px"></i><i style="height:25px"></i> Cap Gestion Maroc</strong><label>Espace de travail</label>
+ <button class=active onclick="page(0)"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Pilotage</button>
+ <button onclick="page(1)"><svg viewBox="0 0 24 24"><path d="M2 18l7-8 4 4 8-10M14 4h7v7"/></svg>Simulation</button>
+ <button onclick="page(2)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M7 10l2 2 4-4"/></svg>Audit</button>
+-<button onclick="page(3)"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M8 12h9M8 16h7"/></svg>Rapport IA</button><button onclick="page(4)"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5H3zM5 10v8M12 10v8M19 10v8M2 21h20"/></svg>États financiers</button><div class=local>● &nbsp; Stockage local<br>Dirham marocain · MAD</div></nav></header>
++<button onclick="page(3)"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M8 12h9M8 16h7"/></svg>Rapport IA</button><button onclick="page(4)"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5H3zM5 10v8M12 10v8M19 10v8M2 21h20"/></svg>États financiers</button><button onclick="page(5)"><svg viewBox="0 0 24 24"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 13h5"/></svg>Ventes et trésorerie</button><div class=local>● &nbsp; Stockage local<br>Dirham marocain · MAD</div></nav></header>
+ <main>
+ <div id="backupTools" class="row" style="margin-bottom:14px;flex-wrap:wrap">
+-<strong>Cap Gestion · 1.3</strong>
++<strong>Cap Gestion · 1.4</strong>
+ <select id="folders" aria-label="Entreprise et exercice" onchange="changeFolder(folders[this.value])"></select>
+ <button onclick="$('firmError').textContent='';$('newFolder').showModal()">+ Entreprise / exercice</button>
+ <button class="primary" onclick="exportExcel()">Exporter Excel</button>
+-<button onclick="exportBackup()">Sauvegarder les 3 modules</button>
++<button onclick="exportBackup()">Sauvegarder le dossier</button>
+ <button onclick="$('restoreFile').click()">Restaurer un fichier</button>
+ <input hidden type="file" id="restoreFile" accept=".json">
+-<small>Budget, journal et balance · Fichier JSON non chiffré</small>
++<small>Données comptables et commerciales · Fichier JSON non chiffré</small>
+ </div>
+ <dialog id="newFolder" style="max-width:470px"><h2>Nouveau dossier</h2>
+ <p>Chaque exercice civil dispose de ses propres données. Les exemples restent visibles jusqu’à leur remplacement.</p>
+@@ -45,11 +79,42 @@
+ <div id="contextBar"><strong id="printName"></strong><span id="sourceInfo"></span></div>
+ <dialog id="restoreDialog" style="max-width:470px">
+ <h2>Restaurer les données</h2><p id="preview"></p>
+-<p>Les trois modules seront remplacés dans ce navigateur. Conservez une copie de vos données actuelles.</p>
++<p>Les données indiquées seront remplacées dans ce navigateur. Conservez une copie de vos données actuelles.</p>
+ <div class="row"><button onclick="exportBackup()">Sauvegarder avant de remplacer</button>
+ <button onclick="$('restoreDialog').close()">Annuler</button>
+ <button class="primary" onclick="commitBackup()">Remplacer les données</button></div>
+-<p role="alert" id="backupError"></p></dialog><div id="storageNotice" role="alert" hidden style="padding:12px;background:#fff2d6;color:#753900;border-radius:8px"></div><div id=pilot><section><div><span class=over>Contrôle de gestion</span><h1>Tableau de bord</h1><p id="status"></p></div><div class=row><button class=primary onclick="openEdit()">Mes données</button><select id="period" aria-label="Période" onchange="draw()"></select><button onclick="csv(data)">↓ Sauvegarder le budget CSV</button><button onclick="print()">Imprimer / PDF</button></div></section>
++<p role="alert" id="backupError"></p></dialog><div id="storageNotice" role="alert" hidden style="padding:12px;background:#fff2d6;color:#753900;border-radius:8px"></div><div id="biz" hidden>
++<section><div><span class="over">Gestion commerciale · MAD</span><h1>Ventes et trésorerie</h1></div><button onclick="page(0)">Tableau de bord</button></section>
++<div class="tabs14"><button id="tab0" onclick="bizTab(0)">Contacts</button><button id="tab1" onclick="bizTab(1)">Devis et factures</button><button id="tab2" onclick="bizTab(2)">Trésorerie</button></div>
++<p class="msg" id="bizMsg" role="status" aria-live="polite"></p>
++<div id="pane0">
++<form class="panel" onsubmit="saveContact(event)">
++<div class="actions"><h2 id="contactTitle">Nouveau contact</h2><button type="button" onclick="editContact(-1)">Réinitialiser</button></div>
++<div class="formgrid"><label>Type<select id="kind14"><option>Client</option><option>Fournisseur</option></select></label><label>Nom ou raison sociale<input id="name14" maxlength="120" required></label><label>Téléphone ou courriel<input id="phone14" maxlength="140"></label><label>Adresse<input id="addr14" maxlength="250"></label><label>ICE (facultatif)<input id="ice14" maxlength="15" inputmode="numeric"></label></div>
++<button class="primary">Enregistrer le contact</button></form>
++<div class="panel"><h2>Répertoire</h2><div class="scroll" id="contacts14"></div></div></div>
++<div id="pane1" hidden>
++<form class="panel" onsubmit="saveDoc(event)">
++<div class="actions"><h2>Nouveau document</h2><button type="button" onclick="bizTab(0)">+ Client</button></div>
++<div class="formgrid"><label>Document<select id="type14"><option>Devis</option><option>Facture</option></select></label><label>Client<select id="client14" required></select></label><label>Date<input id="day14" type="date" required></label><label>TVA par défaut (%)<input id="rate14" oninput="defaultRate14()" inputmode="decimal" value="0"></label></div>
++<label>Coordonnées de votre entreprise (adresse, ICE, contact)<input id="issuer14" maxlength="300"></label>
++<div id="lines14" oninput="preview14()"></div><button type="button" onclick="addLine()">+ Ajouter une ligne</button>
++<p class="sums" id="total14" aria-live="polite"></p>
++<label>Conditions ou remarque<input id="note14" maxlength="300"></label>
++<p><small>Le taux par défaut s’applique aux lignes sans taux personnalisé. Il est mémorisé avec le document. Vérifiez chaque taux et les coordonnées avant validation. Les documents enregistrés sont figés.</small></p>
++<button class="primary">Enregistrer le document</button></form>
++<div class="panel"><h2>Documents de l’exercice</h2><div class="scroll" id="docs14"></div><small>Pour obtenir un PDF, cliquez sur Imprimer / PDF puis choisissez « Enregistrer au format PDF ».</small></div></div>
++<div id="pane2" hidden>
++<form class="panel" onsubmit="saveOpening(event)"><h2>Solde de départ</h2><div class="formgrid"><label>Solde initial en DH (négatif autorisé)<input id="opening14" required inputmode="decimal"></label></div><button>Enregistrer le solde</button></form>
++<form class="panel" onsubmit="saveMove(event)"><h2>Nouveau mouvement</h2>
++<div class="formgrid"><label>Sens<select id="direction14" onchange="paymentOptions();document.getElementById('amount14').value=''"><option>Encaissement</option><option>Décaissement</option></select></label>
++<label>Date<input id="moveDate14" type="date" required></label>
++<label>Facture à régler<select id="invoice14" onchange="pickInvoice()"></select></label>
++<label>Contact<select id="person14"></select></label><label>Montant en DH<input id="amount14" inputmode="decimal" required></label><label>Libellé<input id="memo14" maxlength="160" required></label></div>
++<button class="primary">Enregistrer le mouvement</button></form>
++<div class="panel"><h2 id="cash14"></h2><div id="moves14" class="scroll"></div></div></div>
++<small>Les ventes et les mouvements sont indépendants du budget, du journal importé et de la balance. Les montants sont en dirhams.</small></div>
++<div id=pilot><div id="pulse"><div class="actions"><div><h2>Activité commerciale</h2><small>Exercice complet · hors simulations et budget</small></div><button class="primary" onclick="page(5);bizTab(1)">Devis et factures →</button></div><div class="figures" id="fig14"></div></div><section><div><span class=over>Contrôle de gestion</span><h1>Tableau de bord</h1><p id="status"></p></div><div class=row><button class=primary onclick="openEdit()">Mes données</button><select id="period" aria-label="Période" onchange="draw()"></select><button onclick="csv(data)">↓ Sauvegarder le budget CSV</button><button onclick="print()">Imprimer / PDF</button></div></section>
+ <details class="hint noprint"><summary><b>Parcours de démonstration · 3 minutes</b></summary><p>Les données d’exemple sont fictives. 1. Analysez les écarts du tableau de bord. 2. Testez une variation des ventes en Simulation. 3. Examinez une pièce signalée dans Audit. 4. Exportez la note calculée. 5. Vérifiez l’équilibre du bilan et le résultat dans États financiers. Les trois jeux de données sont indépendants : ils ne constituent pas les comptes d’une même entreprise.</p></details>
+ <div class=grid id="cards"></div>
+ <div class="grid charts"><article><div class=row><div><h2>Évolution mensuelle</h2><p>En milliers de DH</p></div><select id="metric" aria-label="Indicateur" onchange="draw()"><option>Chiffre d’affaires</option><option>Charges</option></select></div>
+@@ -110,7 +175,7 @@
+ <div class="row tools"><button onclick="download('Balance-Maroc.csv',balExample)">↓ Modèle CSV</button><button class=primary onclick="$('balFile').click()">Ouvrir CSV / XLSX</button><input id=balFile type=file hidden accept=".csv,.xlsx"><button onclick="$('balInput').value=balExample;$('balErr').textContent=''">Exemple</button></div>
+ <textarea id=balInput spellcheck=false aria-label="Balance à analyser"></textarea><p id=balErr role=alert class=notice></p>
+ <button class=primary onclick="applyBal()">Vérifier et calculer</button></dialog>
+-</main>
++</main><div id="paper14" hidden></div>
+ <dialog id="editor"><div class=row><h2>Mes données · DH</h2><button onclick="$('editor').close()">Fermer</button></div><p>Saisissez les couples budget / réalisé ou importez un CSV ou un XLSX (première feuille, valeurs fixes) au format du modèle. Effacez toute la ligne pour exclure un mois. Les chiffres restent dans ce navigateur.</p>
+ <div class=row style="margin:12px 0"><button onclick="csv(sample)">↓ Modèle CSV</button><button onclick="$('file').click()">Importer CSV / XLSX</button><input type=file hidden id=file accept=".csv,.xlsx"><button onclick="fill([])">Tout vider</button><button onclick="fill(sample)">Exemple</button></div>
+ <div class=scroll><table id=edit></table></div><p id=error role=alert></p><button class=primary onclick="save()">Appliquer les données</button></dialog>
+@@ -227,7 +292,7 @@
+ 2026-01-14;OD010;5141;Banque;0;8400
+ 2026-01-22;;6145;Annonce;1200;0
+ 2026-01-22;;5141;Banque;0;1200`.replace(/^2026-/gm,active.year+"-")
+-function page(n){['pilot','scenario','audit','reports','balance'].forEach((id,i)=>{$(id).hidden=i!==n;document.querySelectorAll('nav button')[i].classList.toggle('active',i===n)});if(n===1)simulate();if(n===2)review();if(n===3)makeNote();if(n===4)showBal();window.scrollTo(0,0)}
++function page(n){['pilot','scenario','audit','reports','balance','biz'].forEach((id,i)=>{$(id).hidden=i!==n;document.querySelectorAll('nav button')[i].classList.toggle('active',i===n)});if(n===1)simulate();if(n===2)review();if(n===3)makeNote();if(n===4)showBal();window.scrollTo(0,0)}
+ function resetSim(){$('sliders').innerHTML=names.slice(0,4).map((n,i)=>'<div class="row tools"><label for="s'+i+'">'+n+'</label><b id="v'+i+'"></b><input id="s'+i+'" type=range min=-100 max=100 value=0 oninput="simulate()"></div>').join('');simulate()}
+ function simulate(){
+ let k=+$('period').value,t=totals(k<0?data:[data[k]]),r=t.slice(0,8);
+@@ -433,31 +498,250 @@
+ function applyBal(){try{let raw=$('balInput').value;bal=balanceMA(raw);balraw=raw;refreshSources();showBal();$('balDialog').close();try{currentStore().setItem('maBalance',raw);refreshSources()}catch{alert('Stockage indisponible. Gardez la balance source.')}}catch(e){$('balErr').textContent=e.message}}
+ $('balFile').onchange=async e=>{try{let raw=await readSheet(e.target.files[0],4);$('balInput').value=raw;balanceMA(raw);$('balErr').textContent=''}catch(err){$('balErr').textContent=err.message}finally{e.target.value=''}}
+ function exportBal(){let n=x=>x==null?'':x.toFixed(2).replace('.',',');let content=['État;Indicateur;Valeur;Unité'];for(let [type,arr] of [['Actif',bal.A],['Passif',bal.P],['CPC',bal.R]])for(let [l,v] of arr)content.push([type,l,n(v/100),'DH'].join(';'));for(let [l,f,v,u] of bal.ratios)content.push(['Ratios',l,n(v),u].join(';'));download('Etats-Maroc.csv',content.join('\n'))}
++function blank14(){return {people:[],docs:[],moves:[],opening:0,rate:0,issuer:''}}
++function require14(condition,message){if(!condition)throw Error(message)}
++function text14(s,max,optional=false){
++ require14(typeof s==='string'&&s.length<=max&&(optional||s.trim()),'Texte manquant ou trop long.')
++ return s.trim()
++}
++function cents14(s,signed=false){
++ const v=String(s).trim().replace(',','.')
++ require14(/^-?\d{1,10}(\.\d{1,2})?$/.test(v)&&(signed||!v.startsWith('-')),'Montant invalide : deux décimales au maximum.')
++ return Math.round(Number(v)*100)
++}
++function int14(n,max=999999999999,min=0){
++ require14(Number.isSafeInteger(n)&&n>=min&&n<=max,'Valeur hors limites ou précision incorrecte.')
++ return n
++}
++function dayOK(d){
++ require14(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number(d.slice(0,4))===active.year&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d,'Date invalide ou hors exercice '+active.year+'.')
++}
++function personOK(p){
++ require14(['Client','Fournisseur'].includes(p.kind),'Type de contact invalide.')
++ text14(p.name,120);text14(p.info,140,true);text14(p.address,250,true)
++ require14(typeof p.ice==='string'&&/^(?:\d{15})?$/.test(p.ice),'ICE : 15 chiffres ou champ vide.')
++}
++function price14(lines){
++ require14(Array.isArray(lines)&&lines.length&&lines.length<=100,'Ajoutez de 1 à 100 lignes.')
++ let ht=0,tax=0
++ for(const l of lines){
++  text14(l.label,180);int14(l.qty,1000000,1);int14(l.price);int14(l.rate,10000)
++  const net=int14(l.qty*l.price)
++  ht+=net;tax+=Number((BigInt(net)*BigInt(l.rate)+5000n)/10000n)
++ }
++ return {ht,tax,total:int14(ht+tax)}
++}
++function number14(d,i){return (d.type==='Facture'?'FAC':'DEV')+'-'+active.year+'-'+String(i+1).padStart(4,'0')}
++function audit14(b){
++ require14(b&&Array.isArray(b.people)&&Array.isArray(b.docs)&&Array.isArray(b.moves),'Données commerciales invalides.')
++ int14(b.opening,999999999999,-999999999999);int14(b.rate,10000);text14(b.issuer,300,true)
++ const names=new Set(),converted=new Set(),due=[]
++ b.people.forEach(p=>{
++  personOK(p);const key=p.kind+':'+p.name.trim().toLowerCase()
++  require14(!names.has(key),'Ce contact existe déjà.');names.add(key)
++ })
++ let sales=0,received=0,paid=0
++ b.docs.forEach((d,i)=>{
++  dayOK(d.date);int14(d.client,b.people.length-1);personOK(d.buyer)
++  require14(b.people[d.client].kind==='Client'&&d.buyer.kind==='Client'&&['Devis','Facture'].includes(d.type),'Client ou document invalide.')
++  text14(d.note,300,true);text14(d.issuer,300,true)
++  const amount=price14(d.lines).total
++  require14(amount>0,'Le montant TTC doit être positif.')
++  if(d.source!==null){
++   int14(d.source,i-1);const q=b.docs[d.source]
++   require14(d.type==='Facture'&&q.type==='Devis'&&q.client===d.client&&d.date>=q.date&&!converted.has(d.source)&&JSON.stringify(q.lines)===JSON.stringify(d.lines),'Conversion du devis invalide ou déjà effectuée.')
++   converted.add(d.source)
++  }
++  due[i]=d.type==='Facture'?amount:0;sales+=due[i]
++ })
++ b.moves.forEach(m=>{
++  dayOK(m.date);text14(m.memo,160);int14(m.amount,999999999999,1)
++  require14(['Encaissement','Décaissement'].includes(m.kind),'Sens du mouvement invalide.')
++  const incoming=m.kind==='Encaissement'
++  if(m.person!==null){
++   int14(m.person,b.people.length-1)
++   require14(b.people[m.person].kind===(incoming?'Client':'Fournisseur'),'Contact incompatible avec ce mouvement.')
++  }
++  if(m.invoice!==null){
++   int14(m.invoice,b.docs.length-1);const d=b.docs[m.invoice]
++   require14(incoming&&d.type==='Facture'&&m.person===d.client&&m.date>=d.date,'Règlement incompatible avec la facture.')
++   require14(m.amount<=due[m.invoice],'Le règlement dépasse le solde dû.')
++   due[m.invoice]-=m.amount
++  }
++  if(incoming)received+=m.amount;else paid+=m.amount
++ })
++ const cash=b.opening+received-paid,outstanding=due.reduce((a,n)=>a+n,0)
++ for(const v of [sales,received,paid,cash,outstanding,b.opening+received])require14(Number.isSafeInteger(v),'Cumul trop élevé.')
++ return {sales,received,paid,cash,outstanding,due,converted}
++}
++let business=blank14(),previous14=null,locked14=false,editing14=-1
++try{
++ previous14=readLocal('business14')??null
++ if(previous14!==null){const saved=JSON.parse(previous14);audit14(saved);business=saved}
++}catch{locked14=true;storageWarning('Gestion commerciale : saisie bloquée')}
++function persist14(next,store,expected){
++ audit14(next)
++ require14(store.getItem('business14')===expected,'Dossier modifié dans un autre onglet. Rechargez la page.')
++ const raw=JSON.stringify(next)
++ store.setItem('business14',raw);return raw
++}
++function msg14(s,ok=false){
++ $('bizMsg').textContent=s;$('bizMsg').className='msg'+(ok?' ok':'')
++ if(s)$('bizMsg').scrollIntoView({block:'nearest'})
++}
++function update14(fn){
++ try{
++  require14(!locked14,'Stockage indisponible ou données illisibles.')
++  const next=JSON.parse(JSON.stringify(business))
++  fn(next);previous14=persist14(next,currentStore(),previous14);business=next
++ }catch(e){msg14(e.message);return false}
++ render14();msg14('Enregistrement effectué.',true);return true
++}
++const safe14=v=>esc(String(v)), dh14=n=>(n/100).toLocaleString('fr-MA',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH'
++function bizTab(i){
++ for(let j=0;j<3;j++){$('pane'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))}
++ msg14('')
++}
++function editContact(i){
++ editing14=i;const p=business.people[i]
++ $('contactTitle').textContent=p?'Modifier le contact':'Nouveau contact'
++ $('kind14').value=p?.kind||'Client';$('kind14').disabled=!!p
++ for(const [id,k] of [['name14','name'],['phone14','info'],['addr14','address'],['ice14','ice']])$(id).value=p?.[k]||''
++ if(i>=0)$('name14').focus()
++}
++function saveContact(e){
++ e.preventDefault()
++ if(update14(b=>{b.people[editing14<0?b.people.length:editing14]={kind:$('kind14').value,name:$('name14').value.trim(),info:$('phone14').value.trim(),address:$('addr14').value.trim(),ice:$('ice14').value.trim()}}))editContact(-1)
++}
++function defaultRate14(){
++ for(const row of $('lines14').children){
++  const rate=row.querySelectorAll('input')[3]
++  if(!rate.dataset.custom)rate.value=$('rate14').value
++ }
++ preview14()
++}
++function addLine(){
++ const row=document.createElement('div');row.className='line14'
++ row.innerHTML='<label>Désignation<input maxlength="180" required></label><label>Quantité<input type="number" min="1" max="1000000" step="1" value="1" required></label><label>Prix unitaire HT<input inputmode="decimal" required></label><label>TVA (%)<input inputmode="decimal" required></label><button type="button" aria-label="Supprimer la ligne" onclick="this.parentNode.remove();preview14()">×</button>'
++ const rate=row.querySelectorAll('input')[3]
++ rate.value=$('rate14').value
++ rate.oninput=()=>{rate.dataset.custom='yes'}
++ $('lines14').appendChild(row)
++}
++function formLines(){
++ return Array.from($('lines14').children,r=>{
++  const [label,qty,price,rate]=Array.from(r.querySelectorAll('input'),i=>i.value.trim())
++  return {label,qty:Number(qty),price:cents14(price),rate:cents14(rate)}
++ })
++}
++function preview14(){
++ try{const v=price14(formLines());$('total14').textContent='HT '+dh14(v.ht)+' · TVA '+dh14(v.tax)+' · TTC '+dh14(v.total)}
++ catch(e){$('total14').textContent=e.message}
++}
++function saveDoc(e){
++ e.preventDefault()
++ if(update14(b=>{
++  require14($('client14').value!=='','Ajoutez un client avant de créer un document.')
++  const client=Number($('client14').value)
++  b.rate=cents14($('rate14').value);b.issuer=$('issuer14').value.trim()
++  b.docs.push({type:$('type14').value,client,buyer:{...b.people[client]},date:$('day14').value,lines:formLines(),issuer:b.issuer,note:$('note14').value.trim(),source:null})
++ })){
++  $('lines14').innerHTML='';$('note14').value='';$('total14').textContent='';addLine()
++ }
++}
++function convert14(i){
++ const date=prompt('Date de la facture (AAAA-MM-JJ)',business.docs[i].date)
++ if(date!==null)update14(b=>b.docs.push({...b.docs[i],date,type:'Facture',source:i}))
++}
++function saveOpening(e){e.preventDefault();update14(b=>{b.opening=cents14($('opening14').value,true)})}
++function nullable14(id){return $(id).value===''?null:Number($(id).value)}
++function saveMove(e){
++ e.preventDefault()
++ if(update14(b=>b.moves.push({kind:$('direction14').value,date:$('moveDate14').value,amount:cents14($('amount14').value),memo:$('memo14').value.trim(),person:nullable14('person14'),invoice:nullable14('invoice14')}))){
++  $('memo14').value='';$('amount14').value=''
++ }
++}
++function options14(kind){return business.people.map((p,i)=>p.kind===kind?'<option value="'+i+'">'+safe14(p.name)+'</option>':'').join('')}
++function paymentOptions(){
++ const incoming=$('direction14').value==='Encaissement',a=audit14(business)
++ $('invoice14').disabled=!incoming
++ $('invoice14').innerHTML='<option value="">Sans facture</option>'+(incoming?business.docs.map((d,i)=>a.due[i]?'<option value="'+i+'">'+number14(d,i)+' · '+safe14(d.buyer.name)+' · '+dh14(a.due[i])+'</option>':'').join(''):'')
++ $('person14').innerHTML='<option value="">Sans contact</option>'+options14(incoming?'Client':'Fournisseur')
++ $('person14').disabled=false
++}
++function pickInvoice(){
++ const i=nullable14('invoice14');$('person14').disabled=i!==null
++ if(i!==null){$('person14').value=business.docs[i].client;$('amount14').value=(audit14(business).due[i]/100).toFixed(2)}
++ else{$('person14').value='';$('amount14').value=''}
++}
++function table14(labels,rows){
++ return rows.length?'<table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p>Aucune donnée pour cet exercice.</p>'
++}
++function render14(){
++ const a=audit14(business)
++ $('fig14').innerHTML=[['Facturé TTC',a.sales],['Reste à encaisser',a.outstanding],['Décaissements',a.paid],['Trésorerie',a.cash]].map(([l,v])=>'<div>'+l+'<b>'+dh14(v)+'</b></div>').join('')
++ $('contacts14').innerHTML=table14(['Nom','Type','Contact','ICE','Action'],business.people.map((p,i)=>[safe14(p.name),p.kind,safe14(p.info),safe14(p.ice),'<button onclick="editContact('+i+')">Modifier</button>']))
++ const selected=$('client14').value
++ $('client14').innerHTML='<option value="">Choisir un client</option>'+options14('Client')
++ $('client14').value=selected
++ $('docs14').innerHTML=table14(['N°','Date','Client','TTC','Situation','Actions'],business.docs.map((d,i)=>[number14(d,i),d.date,safe14(d.buyer.name),dh14(price14(d.lines).total),d.type==='Facture'?(a.due[i]?'Dû : '+dh14(a.due[i]):'Réglée'):(a.converted.has(i)?'Converti':'Devis'),'<button onclick="print14('+i+')">Imprimer / PDF</button> '+(d.type==='Devis'&&!a.converted.has(i)?'<button onclick="convert14('+i+')">Facturer</button>':'')]).reverse())
++ $('opening14').value=(business.opening/100).toFixed(2)
++ $('cash14').textContent='Solde : '+dh14(a.cash)+' · Entrées : '+dh14(a.received)+' · Sorties : '+dh14(a.paid)
++ $('moves14').innerHTML=table14(['Date','Libellé','Contact','Pièce','Montant'],business.moves.map(m=>[m.date,safe14(m.memo),safe14(business.people[m.person]?.name||'—'),m.invoice===null?'—':number14(business.docs[m.invoice],m.invoice),dh14(m.kind==='Encaissement'?m.amount:-m.amount)]).reverse())
++ paymentOptions()
++}
++function paperHTML(b,i){
++ const d=b.docs[i],v=price14(d.lines),p=d.buyer
++ return '<div class="head14"><div><h2>'+safe14(active.name)+'</h2>'+safe14(d.issuer)+'</div><div><h2>'+d.type+'</h2>'+number14(d,i)+'<br>'+d.date+'</div></div><h3>Client · '+safe14(p.name)+'</h3>'+[p.address,p.info,p.ice?'ICE '+p.ice:''].filter(Boolean).map(safe14).join('<br>')+
++ table14(['Désignation','Qté','PU HT','TVA','Total HT'],d.lines.map(l=>[safe14(l.label),l.qty,dh14(l.price),(l.rate/100)+' %',dh14(l.price*l.qty)]))+
++ '<div class="foot14">Total HT · '+dh14(v.ht)+'<br>TVA · '+dh14(v.tax)+'<br><b>Total TTC · '+dh14(v.total)+'</b>'+(d.type==='Facture'?'<br>Reste dû · '+dh14(audit14(b).due[i]):'')+'</div><p>'+safe14(d.note)+'</p>'
++}
++function print14(i){
++ $('paper14').innerHTML=paperHTML(business,i)
++ const title=document.title
++ document.title=number14(business.docs[i],i);$('paper14').hidden=false;document.body.classList.add('invoice14')
++ try{window.print()}finally{document.body.classList.remove('invoice14');$('paper14').hidden=true;document.title=title}
++}
++function setup14(){
++ if(!document.createElement)return
++ const now=new Date(),date=now.getFullYear()===active.year?new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10):active.year+'-01-01'
++ $('day14').value=$('moveDate14').value=date
++ $('rate14').value=business.rate/100;$('issuer14').value=business.issuer
++ render14();addLine();bizTab(0)
++ if(locked14)msg14('Données commerciales indisponibles.')
++}
++
+ function snapshot(){
+-  return {format:'cap-gestion/1',company:active.name,year:active.year,budget:data,journal:rawLog,balance:balraw};
++  return {format:'cap-gestion/2',business,company:active.name,year:active.year,budget:data,journal:rawLog,balance:balraw};
+ }
+ function exportBackup(){
++  if(locked14)return alert('Sauvegarde bloquée : données commerciales illisibles.')
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
+-  a.download='Cap-Gestion-'+active.name.replace(/[^a-z0-9À-ÿ-]/gi,'_')+'-'+active.year+'-'+new Date().toISOString().slice(0,10)+'.json';
++  a.download='Cap-Gestion-1.4-'+active.name.replace(/[^a-z0-9À-ÿ-]/gi,'_')+'-'+active.year+'-'+new Date().toISOString().slice(0,10)+'.json';
+   a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ }
+ function validateBackup(b){
+-  if(b?.format!=='cap-gestion/1'||!validBudget(b.budget)||
++  if(!['cap-gestion/1','cap-gestion/2'].includes(b?.format)||!validBudget(b.budget)||
+     typeof b.journal!=='string'||typeof b.balance!=='string')
+     throw Error('Format ou budget invalide.');
++  if(b.format==='cap-gestion/2'){
++    require14(typeof b.company==='string'&&b.year===active.year,'Exercice différent.')
++    audit14(b.business)
++  }else require14(!('business' in b),'Format commercial incohérent.')
+   const entries=parseLog(b.journal);
+   checkYear(entries,active.year);
+   if(b.year!=null&&b.year!==active.year)throw Error('Exercice différent.');
+   if(b.company!=null&&b.company.toLowerCase()!==active.name.toLowerCase())throw Error('Entreprise différente.');
+   const statement=balanceMA(b.balance);
+   return (b.company||'Sauvegarde 1.2')+' → '+active.name+' · '+active.year+' · '+b.budget.filter(Boolean).length+' mois de budget · '+entries.length+
+-    ' lignes de journal · Actif : '+(statement.assets/100).toFixed(2)+' DH';
++    ' lignes de journal · Actif : '+(statement.assets/100).toFixed(2)+' DH · '+(b.format==='cap-gestion/2'?b.business.people.length+' contacts, '+b.business.docs.length+' documents, '+b.business.moves.length+' mouvements (remplacement complet)':'Ancienne sauvegarde : données commerciales conservées');
+ }
+ function persistBackup(b,store){
+   validateBackup(b);
+   const records=[['capgestion',JSON.stringify(b.budget)],['capJournal',b.journal],['maBalance',b.balance]];
++  if(b.format==='cap-gestion/2')records.push(['business14',JSON.stringify(b.business)])
+   const old=records.map(([key])=>store.getItem(key));
+   let count=0;
+   try{
+@@ -558,5 +842,5 @@
+  }catch(e){alert(e.message)}
+ }
+ 
+-setupFolders();refreshSources();init();resetSim();review()
++setupFolders();refreshSources();init();resetSim();review();setup14()
+ </script></html>
+--- a/tests/check.mjs
++++ b/tests/check.mjs
+@@ -19,7 +19,7 @@
+   });
+   return elements.get(id);
+ }
+-const nav=Array.from({length:5},(_,i)=>element('nav'+i));
++const nav=Array.from({length:6},(_,i)=>element('nav'+i));
+ const tabs=Array.from({length:4},(_,i)=>element('tab'+i));
+ const context=vm.createContext({document:{getElementById:element,querySelectorAll:q=>q==='nav button'?nav:tabs},window:{scrollTo(){}},localStorage:{},console,alert(){}});
+ vm.runInContext(script,context,{filename:'index.html'});
+@@ -64,7 +64,7 @@
+ eq('negative numeric value preserved','csvCell(-5)','-5');
+ eq('no atypical detection for empty sample','unusual([])',[]);
+ eq('management report grounded on calculated net','management(totals([[25000,26000,10000,10750,1000,1200,4000,3700]])).headline.includes("10 350")||management(totals([[25000,26000,10000,10750,1000,1200,4000,3700]])).headline.replace(/\\s/g,"").includes("10350")',true);
+-evaluate('page(0); page(1); page(2); page(3); page(4)');
++evaluate('page(0); page(1); page(2); page(3); page(5); page(4)');
+ eq('financial module populated via page handler','$("balstats").innerHTML.includes("Total du bilan")',true);
+ eq('report generated from script','$("summary").textContent.includes("résultat simplifié")',true);
+ for(const [value,expected] of [[1.0001,false],[1.001,false],[0.29,true],[999999999999.99,true],[0,true],[-0.01,false],[1e12,false]]){
+@@ -154,4 +154,110 @@
+ assert.equal(memory.get('cg13:'+firm.id+':capJournal'),vm.runInContext('rawLog',env));
+ assert.equal(memory.get('capJournal'),context.journal);
+ console.log('PASS scoped restore preserves original');
+-console.log('All checks above passed. Browser rendering and XLSX import require a real browser.');
++const run14=(name,fn)=>{fn();console.log('PASS '+name)};
++const fixture14={
++ people:[{kind:'Client',name:'Atlas & Fils',info:'',address:'Rabat',ice:'123456789012345'},{kind:'Fournisseur',name:'Nord',info:'',address:'',ice:''}],
++ docs:[],moves:[],opening:10000,issuer:'Casa',rate:2000
++};
++const quote={type:'Devis',client:0,buyer:{...fixture14.people[0]},date:'2026-02-01',issuer:'Casa',note:'Avec livraison',source:null,
++ lines:[{label:'Service A',qty:2,price:10000,rate:2000},{label:'Service B',qty:1,price:2500,rate:1000}]};
++fixture14.docs.push(quote);
++context.b14=fixture14;
++eq('quote excluded from sales','audit14(b14).sales',0);
++eq('mixed VAT','price14(b14.docs[0].lines)',{ht:22500,tax:4250,total:26750});
++eq('VAT half-cent rounds up','price14([{label:"a",qty:1,price:5,rate:1000}]).tax',1);
++eq('zero VAT','price14([{label:"a",qty:2,price:9,rate:0}]).tax',0);
++eq('decimal comma','cents14("21,05")',2105);
++eq('negative opening','cents14("-7,50",true)',-750);
++throws('reject extra decimal','cents14("3.456")',/Montant/);
++throws('negative amount','cents14("-0.02")',/Montant/);
++fixture14.docs.push({...structuredClone(quote),source:0,type:'Facture'});
++eq('invoice counts only once','audit14(b14).sales',26750);
++eq('unpaid invoice has no cash impact','audit14(b14).cash',10000);
++const receipt={kind:'Encaissement',memo:'Acompte',person:0,invoice:1,date:'2026-02-02',amount:5000};
++fixture14.moves.push(receipt,{kind:'Décaissement',memo:'Achat',person:1,invoice:null,date:'2026-02-03',amount:3500});
++eq('part payment','audit14(b14).outstanding',21750);
++eq('cash reconciliation','audit14(b14).cash',11500);
++eq('document numbering','number14(b14.docs[1],1)','FAC-2026-0002');
++function reject14(name,mutate){
++ const b=structuredClone(fixture14);mutate(b);context.incorrect=b;
++ run14(name,()=>assert.throws(()=>evaluate('audit14(incorrect)')));
++}
++reject14('duplicate conversion',b=>b.docs.push(b.docs[1]));
++reject14('invalid contact role',b=>b.docs[0].client=1);
++reject14('duplicate contact',b=>b.people.push({...b.people[0],name:'atlas & fils'}));
++reject14('invalid ICE',b=>b.people[0].ice='123');
++reject14('quantity zero',b=>b.docs[0].lines[0].qty=0);
++reject14('quantity fractional',b=>b.docs[0].lines[0].qty=1.5);
++reject14('invalid VAT',b=>b.docs[0].lines[0].rate=10001);
++reject14('invalid calendar date',b=>b.docs[0].date='2026-02-30');
++reject14('wrong fiscal year',b=>b.moves[0].date='2027-01-01');
++reject14('overpayment',b=>b.moves[0].amount=26751);
++reject14('payment on quote',b=>b.moves[0].invoice=0);
++reject14('payment before invoice',b=>b.moves[0].date='2026-01-01');
++reject14('supplier cannot pay invoice',b=>b.moves[0].person=1);
++reject14('zero payment',b=>b.moves[0].amount=0);
++reject14('unsafe amount',b=>b.docs[0].lines[0].price=Number.MAX_SAFE_INTEGER);
++fixture14.moves.push({...receipt,amount:21750});
++eq('fully settled','audit14(b14).outstanding',0);
++eq('cash after settlement','audit14(b14).cash',33250);
++fixture14.people[0].name='Nouveau nom';
++eq('historical invoice buyer retained','paperHTML(b14,1).includes("Atlas &amp; Fils")',true);
++fixture14.docs[1].note='<b>note</b>';
++eq('print escapes note','paperHTML(b14,1).includes("&lt;b&gt;note&lt;/b&gt;")',true);
++context.full14={...backup,business:fixture14};
++evaluate('persistBackup(full14,store)');
++run14('backup restores business',()=>assert.deepEqual(JSON.parse(memory.get('business14')),fixture14));
++const legacy={...backup,format:'cap-gestion/1'};delete legacy.business;context.legacy=legacy;
++evaluate('persistBackup(legacy,store)');
++run14('legacy preserves business',()=>assert.deepEqual(JSON.parse(memory.get('business14')),fixture14));
++throws('stale write blocked','persist14(b14,store,null)',/onglet/);
++const savedMemory=[...memory];
++context.noRoom={...context.store,setItem(k,v){if(k==='business14')throw Error('quota');memory.set(k,v)}};
++throws('quota on last module','persistBackup(imported,noRoom)',/quota/);
++run14('full rollback',()=>assert.deepEqual([...memory],savedMemory));
++const fake={...context.store,business14:memory.get('business14')};
++const live=vm.createContext({document:context.document,window:context.window,localStorage:fake,console,alert(){},prompt:()=> '2026-02-04',evt:{preventDefault(){}}});
++vm.runInContext(script,live);
++const act=s=>vm.runInContext(s,live);
++run14('business reload',()=>assert.equal(act('audit14(business).cash'),33250));
++for(const id of ['name14','kind14','phone14','addr14','ice14','client14','type14','rate14','issuer14','day14','note14','direction14','person14','invoice14','amount14','moveDate14','memo14'])element(id).focus=()=>{};
++const fill14=fields=>Object.entries(fields).forEach(([id,v])=>element(id).value=v);
++fill14({name14:'Rif',kind14:'Client',direction14:'Encaissement'});
++act('saveContact(evt)');
++run14('new client handler',()=>assert.equal(act('business.people[2].name'),'Rif'));
++act('editContact(2)');fill14({name14:'Rif SARL'});act('saveContact(evt)');
++run14('edit contact handler',()=>assert.equal(act('business.people[2].name'),'Rif SARL'));
++fill14({type14:'Devis',client14:'2',day14:'2026-02-03',rate14:'20',issuer14:'Rabat'});
++element('lines14').children=[{querySelectorAll:()=>['Service','1','100','20'].map(value=>({value}))}];
++act('addLine=()=>{}; saveDoc(evt)');
++run14('quote form handler',()=>assert.equal(act('business.docs[2].type'),'Devis'));
++act('convert14(2);convert14(2)');
++run14('conversion handler once',()=>assert.equal(act('business.docs.length'),4));
++fill14({invoice14:'3',moveDate14:'2026-02-04',memo14:'Virement'});
++act('pickInvoice();saveMove(evt)');
++run14('payment handler',()=>assert.equal(act('audit14(business).cash'),45250));
++run14('dashboard updated',()=>assert.ok(element('fig14').innerHTML.includes('Trésorerie')));
++let printed=false;
++live.document.body={classList:{add(){},remove(){}}};live.window.print=()=>{printed=true};
++act('print14(3)');
++run14('print command and invoice contents',()=>assert.ok(printed&&element('paper14').innerHTML.includes('FAC-2026-0004')&&element('paper14').innerHTML.includes('Rif SARL')));
++const inputs14=['Test','1','10','0'].map(value=>({value,dataset:{}}));
++const special14=['Test','1','10','7'].map(value=>({value,dataset:{custom:'yes'}}));
++element('lines14').children=[{querySelectorAll:()=>inputs14},{querySelectorAll:()=>special14}];
++fill14({rate14:'12,5'});
++act('defaultRate14()');
++run14('default VAT applied without overwriting custom rate',()=>assert.deepEqual([inputs14[3].value,special14[3].value],['12,5','7']));
++run14('mixed VAT preview from form',()=>assert.equal(act('price14(formLines()).total'),2195));
++fill14({opening14:'-50,25'});
++act('saveOpening(evt)');
++run14('opening balance handler',()=>assert.equal(act('business.opening'),-5025));
++fill14({direction14:'Décaissement',invoice14:'',person14:'1',moveDate14:'2026-02-05',amount14:'12,50',memo14:'Transport'});
++act('saveMove(evt)');
++run14('supplier payment handler',()=>assert.equal(act('audit14(business).cash'),28975));
++run14('print cleaned up',()=>assert.equal(element('paper14').hidden,true));
++run14('old version snapshot no commercial data',()=>assert.equal('business' in legacy,false));
++run14('all inline event handlers compile',()=>{
++ for(const [,handler] of html.matchAll(/\bon(?:click|change|input|submit)="([^"]+)"/g))new Function('event',handler);
++});
++console.log('All checks above passed. DOM simulated. Visual rendering and real PDF output require a browser.');

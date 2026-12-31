@@ -1,0 +1,39 @@
+Node.js v26.15.1
+python -B tests/integration.py
+Python 3.12.14 openpyxl 3.1.5 XlsxWriter 3.2.9
+XLSX lu par openpyxl : balance.xlsx
+XLSX lu par openpyxl : budget.xlsx
+XLSX lu par openpyxl : formula.xlsx
+XLSX lu par openpyxl : journal.xlsx
+XLSX lu par openpyxl : mac.xlsx
+XLSX lu par openpyxl : shared.xlsx
+PASS dossier actif import
+PASS budget budget.xlsx
+PASS budget shared.xlsx
+PASS formule refusée
+PASS date journal.xlsx
+PASS journal journal.xlsx
+PASS date mac.xlsx
+PASS journal mac.xlsx
+PASS bilan et résultat en centimes
+PASS JSON exporté conforme
+PASS modification budget
+PASS modification journal
+PASS modification balance
+PASS modification business
+PASS autre dossier intact import
+PASS dossier actif modified
+PASS modifications relues dans un autre processus
+PASS autre entreprise refusée
+PASS refus sans mutation
+PASS prévisualisation
+PASS aucune mutation avant confirmation
+PASS rechargement demandé
+PASS autre dossier intact modified
+PASS dossier actif restored
+PASS restauration exacte après réouverture du stockage
+PASS trésorerie restaurée en centimes
+PASS autre dossier intact restored
+
+PASS = 27
+Exit = 0

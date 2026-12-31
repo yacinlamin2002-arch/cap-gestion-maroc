@@ -1,0 +1,13 @@
+Node.js v26.15.1
+node tests/scenario.mjs
+PASS résultat net exemple (DH)
+PASS devis HT, TVA et TTC (DH)
+PASS devis hors ventes
+PASS facture TTC (DH)
+PASS trésorerie avant paiement
+PASS encaissement (DH)
+PASS reste dû (DH)
+PASS trésorerie (DH)
+
+PASS = 8
+Exit = 0

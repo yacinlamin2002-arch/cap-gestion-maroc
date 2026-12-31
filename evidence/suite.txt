@@ -1,0 +1,136 @@
+Node.js v26.15.1
+node tests/check.mjs
+PASS demo: total assets (centimes)
+PASS demo: net result
+PASS demo: turnover
+PASS demo: cash
+PASS balanced fixture: debit = credit 12,500 DH
+PASS balanced fixture: assets 11,800 DH
+PASS balanced fixture: profit 1,800 DH
+PASS balanced fixture: turnover 2,500 DH
+PASS balanced fixture: net margin 72%
+PASS balanced fixture: treasury 9,300 DH
+PASS 1 DH imbalance rejected
+PASS duplicate account rejected
+PASS negative value rejected
+PASS both debit and credit rejected
+PASS closed result rejected
+PASS budget totals and profit
+PASS budget expense variance 650 DH
+PASS budget decimal amounts
+PASS budget invalid decimal rejected
+PASS stored budget invalid shape refused
+PASS stored budget valid shape accepted
+PASS journal: one duplicate group
+PASS journal: one unbalanced piece
+PASS journal: net difference 500 DH
+PASS journal: duplicate all four lines
+PASS journal: missing reference 2 lines
+PASS journal threshold 20,000 inclusive
+PASS journal bad date rejected
+PASS journal export preserves source line
+PASS spreadsheet formulas neutralized
+PASS semicolon and quotes escaped
+PASS negative numeric value preserved
+PASS no atypical detection for empty sample
+PASS management report grounded on calculated net
+PASS financial module populated via page handler
+PASS report generated from script
+PASS stored amount 1.0001
+PASS stored amount 1.001
+PASS stored amount 0.29
+PASS stored amount 999999999999.99
+PASS stored amount 0
+PASS stored amount -0.01
+PASS stored amount 1000000000000
+PASS French grouping
+PASS invalid grouping
+PASS budget import preview
+PASS invalid storage warning
+PASS invalid storage warning
+PASS demo backup validates
+PASS preview imported data
+PASS reject without mutation format
+PASS reject without mutation budget
+PASS reject without mutation journal
+PASS reject without mutation balance
+PASS storage quota
+PASS rollback previous values
+PASS restore all three modules
+PASS CSV journal.csv
+PASS CSV balance-equilibree.csv
+PASS reload restored data
+PASS corrupt XLSX rejected
+PASS oversized XLSX rejected
+PASS normalized folder
+PASS missing firm
+PASS invalid year
+PASS reserved demo name
+PASS different year
+PASS cross company restore
+PASS cross year restore
+PASS isolated company
+PASS isolated year
+PASS original value
+PASS workbook tabs
+PASS annual result
+PASS journal centimes
+PASS Excel ZIP signature
+PASS new year and company on reload
+PASS scoped restore preserves original
+PASS quote excluded from sales
+PASS mixed VAT
+PASS VAT half-cent rounds up
+PASS zero VAT
+PASS decimal comma
+PASS negative opening
+PASS reject extra decimal
+PASS negative amount
+PASS invoice counts only once
+PASS unpaid invoice has no cash impact
+PASS part payment
+PASS cash reconciliation
+PASS document numbering
+PASS duplicate conversion
+PASS invalid contact role
+PASS duplicate contact
+PASS invalid ICE
+PASS quantity zero
+PASS quantity fractional
+PASS invalid VAT
+PASS invalid calendar date
+PASS wrong fiscal year
+PASS overpayment
+PASS payment on quote
+PASS payment before invoice
+PASS supplier cannot pay invoice
+PASS zero payment
+PASS unsafe amount
+PASS fully settled
+PASS cash after settlement
+PASS historical invoice buyer retained
+PASS print escapes note
+PASS backup restores business
+PASS legacy preserves business
+PASS stale write blocked
+PASS quota on last module
+PASS full rollback
+PASS business reload
+PASS new client handler
+PASS edit contact handler
+PASS quote form handler
+PASS conversion handler once
+PASS payment handler
+PASS dashboard updated
+PASS print command and invoice contents
+PASS default VAT applied without overwriting custom rate
+PASS mixed VAT preview from form
+PASS opening balance handler
+PASS supplier payment handler
+PASS print cleaned up
+PASS old version snapshot no commercial data
+PASS all inline event handlers compile
+All checks above passed. DOM simulated. Visual rendering and real PDF output require a browser.
+
+PASS = 130
+Exit = 0

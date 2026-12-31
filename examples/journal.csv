@@ -1,0 +1,9 @@
+Date;Piece;Compte;Libelle;Debit;Credit
+2026-01-02;AC001;6111;Marchandises;32000;0
+2026-01-02;AC001;4411;Fournisseur fictif;0;32000
+2026-01-02;AC002;6111;marchandises;32000;0
+2026-01-02;AC002;4411;fournisseur fictif;0;32000
+2026-01-08;BQ018;5141;Encaissement;18500;0
+2026-01-08;BQ018;3421;Client fictif;0;18000
+2026-01-22;;6145;Annonce;1200;0
+2026-01-22;;5141;Banque;0;1200

@@ -1,0 +1,33 @@
+--- a/index.html
++++ b/index.html
+@@ -348,14 +348,28 @@
+ if(u(p+10)===8){let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')),size=0;bytes=await new Response(stream.pipeThrough(new TransformStream({transform(chunk,c){size+=chunk.length;if(size>12000000)fail();c.enqueue(chunk)}}))).arrayBuffer()}else if(u(p+10)!==0)fail();
+ let doc=new DOMParser().parseFromString(decoder.decode(bytes),'application/xml');if(doc.querySelector('parsererror'))fail();return doc}
+ let strings=files.has('xl/sharedStrings.xml')?Array.from((await xml('xl/sharedStrings.xml')).querySelectorAll('si'),x=>x.textContent):[];
+-let book=await xml('xl/workbook.xml'),rid=book.querySelector('sheet').getAttribute('r:id'),target=Array.from((await xml('xl/_rels/workbook.xml.rels')).querySelectorAll('Relationship')).find(x=>x.getAttribute('Id')===rid)?.getAttribute('Target');if(!target)fail()
++const book=await xml('xl/workbook.xml')
++const date1904=['1','true'].includes(book.querySelector('workbookPr')?.getAttribute('date1904'))
++const rid=book.querySelector('sheet')?.getAttribute('r:id')
++if(!rid)fail()
++const relations=await xml('xl/_rels/workbook.xml.rels')
++const target=Array.from(relations.querySelectorAll('Relationship')).find(x=>x.getAttribute('Id')===rid)?.getAttribute('Target')
++if(!target)fail()
+ let sheet=await xml(target.startsWith('/')?target.slice(1):'xl/'+target),out=[];
+ for(let row of sheet.querySelectorAll('row')){let r=Array(cols).fill('');
+ for(let cell of row.querySelectorAll('c')){let col=cell.getAttribute('r').replace(/\d/g,''),k=col.charCodeAt(0)-65,type=cell.getAttribute('t'),x=cell.querySelector('v')?.textContent||'';
+ if(cell.querySelector('f'))throw Error('Copiez les formules en valeurs fixes avant import.')
+ if(type==='s')x=strings[+x];if(type==='inlineStr')x=cell.querySelector('is')?.textContent||'';if(!x)continue
+ if(col.length!==1||k>=cols||/[;\r\n\t]/.test(x))fail()
+-if(cols===6&&k===0&&/^\d{5}$/.test(x))x=new Date(Date.UTC(1899,11,30)+Number(x)*86400000).toISOString().slice(0,10)
++if(cols===6&&k===0&&(!type||type==='n')&&/^\d+(?:\.0+)?$/.test(x)){
++ const serial=Number(x)
++ // Le calendrier Excel 1900 comporte un 29 février fictif au numéro 60.
++ if(serial>2958465||(!date1904&&serial===60))fail()
++ const epoch=date1904?Date.UTC(1904,0,1):Date.UTC(1899,11,serial<60?31:30)
++ const date=new Date(epoch+serial*86400000)
++ if(date.getUTCFullYear()>9999)fail()
++ x=date.toISOString().slice(0,10)
++}
+ r[k]=x}
+ if(r.some(Boolean))out.push(r.join(';'))}
+ return out.join('\n')}

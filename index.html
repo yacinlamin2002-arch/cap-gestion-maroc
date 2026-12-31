@@ -1,0 +1,860 @@
+<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Cap Gestion Maroc 1.4 · Pilotage et audit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#142d39;font:14px Arial,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(1160px,93%);margin:auto}header{background:#102f38;color:white}nav,.row,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:17px 0}strong{font-size:21px;letter-spacing:-.8px}strong i{display:inline-block;background:#bbef87;width:6px;border-radius:2px;height:13px;transform:skew(-14deg);margin-right:3px}button,select,input{padding:10px 14px;border:1px solid #d6dfe2;border-radius:8px;font:inherit;color:inherit;background:white;cursor:pointer}button:hover{filter:brightness(.94)}nav button{background:#bdf087;color:#123536;font-weight:bold;border:0}h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 7px}p,small{color:#58717d;line-height:1.5;margin:0}section{margin:30px 0 21px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:16px}article,dialog{background:white;border:1px solid #dfe7ea;padding:21px;border-radius:15px;box-shadow:0 2px 4px #102f3805}b.big{display:block;font-size:clamp(21px,2vw,29px);letter-spacing:-.7px;margin:14px 0}em{font: bold 12px Arial;color:#08705c;background:#ddf6eb;padding:5px 7px;border-radius:5px;display:inline-block}.bad{color:#ac4029;background:#ffebe5}.charts{grid-template-columns:2fr 1fr}.charts article{min-width:0}.focus{background:#103942;color:white}.focus p,.focus small{color:#c1d8dc}.legend{font-size:12px}.legend:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:#00897c;margin-right:6px}.budget:before{background:#bbced9}#plot{height:235px;display:flex;align-items:end;gap:3%;padding:26px 0 25px;background:repeating-linear-gradient(0deg,#eaf0f1 0 1px,transparent 1px 25%);background-origin:content-box;background-clip:content-box;margin-top:12px}.bar{height:100%;flex:1;display:flex;align-items:end;justify-content:center;gap:3px;position:relative;cursor:pointer;border-radius:0;padding:0;border:0;background:none}.bar:hover{background:#ecf8f6}.bar i{width:36%;max-width:36px;border-radius:4px 4px 0 0;background:#bbced9}.bar i+i{background:#00897c}.bar span,.bar small{position:absolute;bottom:-22px;font-size:11px}.track{height:9px;background:#edf2f4;border-radius:6px;overflow:hidden;margin:9px 0 18px}.track div{height:100%;background:#00897c}.track .red{background:#ef8969}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;margin-top:14px}td,th{padding:12px 9px;border-bottom:1px solid #edf1f3}th{font-size:12px;background:#f5f8fa;color:#506977}td:first-child,th:first-child{text-align:left}dialog{width:min(960px,96%);color:inherit;max-height:90vh}dialog::backdrop{background:#082d3988}input{width:115px;padding:8px;cursor:text}#edit td{padding:4px}footer{padding:18px 0 40px;color:#58717d}a{color:#007769}#note{background:#eff7f6;padding:12px;border-radius:9px;line-height:1.5}.primary{background:#006e63;color:white}#error{color:#ac4029;margin:10px 0}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}article{padding:15px}}@media(max-width:540px){.grid{gap:8px}body{font-size:13px}b.big{font-size:19px}.row{gap:7px}nav button,select,button{padding:9px}#plot{gap:1%}.bar span{font-size:9px}.bar small{font-size:9px}article{padding:12px}.grid article{min-width:0;overflow-wrap:anywhere}.grid small{display:block;margin-top:4px}}
+@media print{#backupTools,button:not(.bar),dialog,header{display:none}*{print-color-adjust:exact}.scroll{overflow:visible}table{font-size:10px}article{break-inside:avoid}}
+</style>
+<style>
+body{background:#f2f4f8;color:#172944;font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{position:fixed;inset:0 auto 0 0;width:210px;background:#122644;padding:30px 16px;z-index:2}nav{width:100%;display:block;padding:0}strong{display:block;padding-left:7px;margin-bottom:44px}strong i{background:#70dfc9}nav button{display:flex;align-items:center;gap:11px;background:none;color:#cad6e7;width:100%;text-align:left;margin:6px 0;font-weight:500;padding:13px 10px}nav button.active,nav button:hover{background:#284568;color:white;box-shadow:inset 3px 0 #64d7c4}nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}nav label,.over{display:block;letter-spacing:1.5px;font-size:10px;text-transform:uppercase;font-weight:bold;color:#8ba4c5;margin:23px 9px 12px}.over{color:#11776f;margin:0 0 8px}.local{position:absolute;bottom:22px;color:#bfd2eb;font-size:12px;line-height:1.7}main{margin:0 3% 0 calc(210px + 3%);width:auto;padding:1px 0 40px}article{border-radius:12px;padding:19px}article p{font-size:13px}.focus,.primary{background:#1658b5}.primary{border-color:transparent}.bar i+i{background:#2867cc}.legend:not(.budget):before{background:#2867cc}.budget:before,.bar i:first-child{background:#c7d6eb}.grid article{min-width:0;overflow-wrap:anywhere}b.big{font-size:clamp(19px,1.85vw,30px)}.focus small,.focus p{color:#fff}#note,.hint{background:#e8f5f3;border-left:3px solid #00897c;border-radius:6px;padding:14px;color:#124d49;line-height:1.55}.hint{margin:15px 0}.track div{background:#0c968c}.track .red{background:#eb895f}.tools{margin:16px 0}td,th{padding:11px 8px}input[type=search]{width:210px}textarea{width:100%;height:230px;white-space:pre;border:1px solid #bdcad5;border-radius:8px;padding:12px}input[type=range]{width:100%;accent-color:#1658b5}button{font-weight:500}#audit td{text-align:left;white-space:normal;min-width:100px}#audit td:nth-child(5),#audit td:nth-child(6){text-align:right;white-space:nowrap}#audit th{text-align:left}.grid.sim{grid-template-columns:1fr 1fr}.notice{color:#ab3d1f}.tiny{font-size:12px}.sub{padding-top:10px}.link{color:#1557a6;background:#eff4ff;border:0}.checked{color:#00715a}#journal td:nth-child(4){max-width:240px;overflow-wrap:anywhere}
+@media(max-width:1120px){header{position:static;width:100%;padding:13px 3%}nav{display:flex;gap:5px;justify-content:start}nav button{width:auto;margin:0;padding:10px}nav label,.local{display:none}strong{margin:0 auto 0 0}main{width:94%;margin:auto}}
+@media(max-width:700px){strong{width:100%;margin-bottom:6px}nav button{font-size:12px;padding:10px 8px;gap:6px}nav svg{width:15px}nav{gap:2px}article{padding:13px}.grid.sim{grid-template-columns:1fr}section{margin:17px 0}.bar small{font-size:9px}.row{gap:6px}input[type=search]{width:100%}h1{font-size:25px}select,button{font-size:12px;padding:9px}}
+@media print{main{margin:0;width:100%}header,.noprint{display:none!important}#audit td{min-width:0}#audit table{white-space:normal}article{box-shadow:none}#audit article:last-of-type{break-inside:auto}.scroll{overflow:visible}}
+</style>
+<style>
+#backupTools{background:white;padding:14px;border:1px solid #d8e6e7;border-radius:14px;gap:8px}
+#backupTools select{max-width:100%;min-width:0;color:#075c54;font-weight:600}
+#contextBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#113e4a;color:white;padding:18px 20px;border-radius:14px;margin:12px 0 22px;overflow-wrap:anywhere}
+#printName{font-size:19px}#sourceInfo{font-size:13px;color:#d2f4ed}
+#cards article{border-top:4px solid #148c80;box-shadow:0 5px 20px #17404d0a}
+#cards article.focus{border-top-color:#eeb960}
+@media(max-width:540px){#backupTools>*{width:100%}#contextBar{padding:12px}}
+@media print{#contextBar,#sourceInfo{color:black;background:white}}
+</style>
+<style>
+header{overflow-y:auto}
+#contextBar strong,#backupTools strong{margin:0;padding:0}
+#biz,#pulse{--pine:#096859;--ink:#142e49}
+#biz .panel,#pulse{background:white;border:1px solid #dce6e9;border-radius:16px;padding:20px;margin:16px 0}
+#biz h2,#pulse h2{margin:0;font-size:18px;color:var(--ink)}
+#biz .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:14px;margin:16px 0}
+#biz label{display:grid;gap:6px;color:#425969;font-size:13px;min-width:0}
+#biz input,#biz select{width:100%;min-width:0;background:white;color:#18374c;padding:10px;border:1px solid #cbd9dd;border-radius:8px}
+#biz .actions,#pulse .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#biz .tabs14{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:#e4eeef;border-radius:13px}
+#biz .tabs14 button{flex:1;background:transparent;border:0;color:#355064}
+#biz .tabs14 button[aria-pressed=true]{background:white;color:var(--pine);box-shadow:0 2px 5px #183b5115}
+#biz .line14{display:grid;grid-template-columns:3fr 1fr 1.4fr 1fr auto;align-items:end;gap:9px;margin:10px 0}
+#biz .sums{background:#ecf7f4;color:#10584c;padding:14px;border-radius:10px;font-weight:bold;margin:14px 0}
+#biz .msg{color:#a13921;font-weight:600;white-space:pre-wrap}
+#biz .msg.ok{color:#086353}
+#pulse .figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+#pulse .figures div{border-left:3px solid #269985;padding-left:12px;color:#526679;overflow-wrap:anywhere}
+#pulse .figures div:nth-child(3){border-color:#db9454}
+#pulse .figures b{display:block;font-size:clamp(16px,1.6vw,23px);margin-top:7px;color:#163452}
+#pulse small,#biz small{color:#536878;line-height:1.5}
+#biz [hidden],#paper14[hidden]{display:none!important}
+#biz td,#biz th{text-align:left}
+#biz td.num,#biz th.num{text-align:right}
+#paper14{background:white;max-width:860px;margin:auto;padding:26px;overflow-wrap:anywhere}
+#paper14 table{white-space:normal}
+#paper14 td,#paper14 th{padding:10px 5px}
+#paper14 .head14{border-bottom:3px solid #0a7062;padding-bottom:20px;display:flex;justify-content:space-between;align-items:start;gap:20px}
+#paper14 .foot14{text-align:right;font-size:16px;line-height:1.7}
+#paper14 tr{break-inside:avoid}
+@media(max-width:780px){#pulse .figures{grid-template-columns:1fr 1fr}#biz .line14{grid-template-columns:1fr 1fr}#biz .line14 label:first-child{grid-column:1/-1}#biz .panel,#pulse{padding:13px}}
+@media print{body.invoice14>*:not(#paper14){display:none!important}body.invoice14 #paper14{display:block!important;width:100%;max-width:none;padding:0}body.invoice14{margin:0!important;padding:0!important;background:white}#paper14 thead{display:table-header-group}#paper14 .foot14{break-inside:avoid}}
+</style>
+<header><nav><strong><i></i><i style="height:19px"></i><i style="height:25px"></i> Cap Gestion Maroc</strong><label>Espace de travail</label>
+<button class=active onclick="page(0)"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Pilotage</button>
+<button onclick="page(1)"><svg viewBox="0 0 24 24"><path d="M2 18l7-8 4 4 8-10M14 4h7v7"/></svg>Simulation</button>
+<button onclick="page(2)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M7 10l2 2 4-4"/></svg>Audit</button>
+<button onclick="page(3)"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5zM14 2v6h6M8 12h9M8 16h7"/></svg>Rapport IA</button><button onclick="page(4)"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5H3zM5 10v8M12 10v8M19 10v8M2 21h20"/></svg>États financiers</button><button onclick="page(5)"><svg viewBox="0 0 24 24"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 13h5"/></svg>Ventes et trésorerie</button><div class=local>● &nbsp; Stockage local<br>Dirham marocain · MAD</div></nav></header>
+<main>
+<div id="backupTools" class="row" style="margin-bottom:14px;flex-wrap:wrap">
+<strong>Cap Gestion · 1.4</strong>
+<select id="folders" aria-label="Entreprise et exercice" onchange="changeFolder(folders[this.value])"></select>
+<button onclick="$('firmError').textContent='';$('newFolder').showModal()">+ Entreprise / exercice</button>
+<button class="primary" onclick="exportExcel()">Exporter Excel</button>
+<button onclick="exportBackup()">Sauvegarder le dossier</button>
+<button onclick="$('restoreFile').click()">Restaurer un fichier</button>
+<input hidden type="file" id="restoreFile" accept=".json">
+<small>Données comptables et commerciales · Fichier JSON non chiffré</small>
+</div>
+<dialog id="newFolder" style="max-width:470px"><h2>Nouveau dossier</h2>
+<p>Chaque exercice civil dispose de ses propres données. Les exemples restent visibles jusqu’à leur remplacement.</p>
+<label>Entreprise <input id="firm" maxlength="80" style="width:100%"></label><p><label>Année <input id="fiscal" type="number" min="1900" max="2200"></label></p>
+<p id="firmError" role="alert"></p><button onclick="$('newFolder').close()">Annuler</button>
+<button class="primary" onclick="addFolder()">Créer et ouvrir</button></dialog>
+<div id="contextBar"><strong id="printName"></strong><span id="sourceInfo"></span></div>
+<dialog id="restoreDialog" style="max-width:470px">
+<h2>Restaurer les données</h2><p id="preview"></p>
+<p>Les données indiquées seront remplacées dans ce navigateur. Conservez une copie de vos données actuelles.</p>
+<div class="row"><button onclick="exportBackup()">Sauvegarder avant de remplacer</button>
+<button onclick="$('restoreDialog').close()">Annuler</button>
+<button class="primary" onclick="commitBackup()">Remplacer les données</button></div>
+<p role="alert" id="backupError"></p></dialog><div id="storageNotice" role="alert" hidden style="padding:12px;background:#fff2d6;color:#753900;border-radius:8px"></div><div id="biz" hidden>
+<section><div><span class="over">Gestion commerciale · MAD</span><h1>Ventes et trésorerie</h1></div><button onclick="page(0)">Tableau de bord</button></section>
+<div class="tabs14"><button id="tab0" onclick="bizTab(0)">Contacts</button><button id="tab1" onclick="bizTab(1)">Devis et factures</button><button id="tab2" onclick="bizTab(2)">Trésorerie</button></div>
+<p class="msg" id="bizMsg" role="status" aria-live="polite"></p>
+<div id="pane0">
+<form class="panel" onsubmit="saveContact(event)">
+<div class="actions"><h2 id="contactTitle">Nouveau contact</h2><button type="button" onclick="editContact(-1)">Réinitialiser</button></div>
+<div class="formgrid"><label>Type<select id="kind14"><option>Client</option><option>Fournisseur</option></select></label><label>Nom ou raison sociale<input id="name14" maxlength="120" required></label><label>Téléphone ou courriel<input id="phone14" maxlength="140"></label><label>Adresse<input id="addr14" maxlength="250"></label><label>ICE (facultatif)<input id="ice14" maxlength="15" inputmode="numeric"></label></div>
+<button class="primary">Enregistrer le contact</button></form>
+<div class="panel"><h2>Répertoire</h2><div class="scroll" id="contacts14"></div></div></div>
+<div id="pane1" hidden>
+<form class="panel" onsubmit="saveDoc(event)">
+<div class="actions"><h2>Nouveau document</h2><button type="button" onclick="bizTab(0)">+ Client</button></div>
+<div class="formgrid"><label>Document<select id="type14"><option>Devis</option><option>Facture</option></select></label><label>Client<select id="client14" required></select></label><label>Date<input id="day14" type="date" required></label><label>TVA par défaut (%)<input id="rate14" oninput="defaultRate14()" inputmode="decimal" value="0"></label></div>
+<label>Coordonnées de votre entreprise (adresse, ICE, contact)<input id="issuer14" maxlength="300"></label>
+<div id="lines14" oninput="preview14()"></div><button type="button" onclick="addLine()">+ Ajouter une ligne</button>
+<p class="sums" id="total14" aria-live="polite"></p>
+<label>Conditions ou remarque<input id="note14" maxlength="300"></label>
+<p><small>Le taux par défaut s’applique aux lignes sans taux personnalisé. Il est mémorisé avec le document. Vérifiez chaque taux et les coordonnées avant validation. Les documents enregistrés sont figés.</small></p>
+<button class="primary">Enregistrer le document</button></form>
+<div class="panel"><h2>Documents de l’exercice</h2><div class="scroll" id="docs14"></div><small>Pour obtenir un PDF, cliquez sur Imprimer / PDF puis choisissez « Enregistrer au format PDF ».</small></div></div>
+<div id="pane2" hidden>
+<form class="panel" onsubmit="saveOpening(event)"><h2>Solde de départ</h2><div class="formgrid"><label>Solde initial en DH (négatif autorisé)<input id="opening14" required inputmode="decimal"></label></div><button>Enregistrer le solde</button></form>
+<form class="panel" onsubmit="saveMove(event)"><h2>Nouveau mouvement</h2>
+<div class="formgrid"><label>Sens<select id="direction14" onchange="paymentOptions();document.getElementById('amount14').value=''"><option>Encaissement</option><option>Décaissement</option></select></label>
+<label>Date<input id="moveDate14" type="date" required></label>
+<label>Facture à régler<select id="invoice14" onchange="pickInvoice()"></select></label>
+<label>Contact<select id="person14"></select></label><label>Montant en DH<input id="amount14" inputmode="decimal" required></label><label>Libellé<input id="memo14" maxlength="160" required></label></div>
+<button class="primary">Enregistrer le mouvement</button></form>
+<div class="panel"><h2 id="cash14"></h2><div id="moves14" class="scroll"></div></div></div>
+<small>Les ventes et les mouvements sont indépendants du budget, du journal importé et de la balance. Les montants sont en dirhams.</small></div>
+<div id=pilot><div id="pulse"><div class="actions"><div><h2>Activité commerciale</h2><small>Exercice complet · hors simulations et budget</small></div><button class="primary" onclick="page(5);bizTab(1)">Devis et factures →</button></div><div class="figures" id="fig14"></div></div><section><div><span class=over>Contrôle de gestion</span><h1>Tableau de bord</h1><p id="status"></p></div><div class=row><button class=primary onclick="openEdit()">Mes données</button><select id="period" aria-label="Période" onchange="draw()"></select><button onclick="csv(data)">↓ Sauvegarder le budget CSV</button><button onclick="print()">Imprimer / PDF</button></div></section>
+<details class="hint noprint"><summary><b>Parcours de démonstration · 3 minutes</b></summary><p>Les données d’exemple sont fictives. 1. Analysez les écarts du tableau de bord. 2. Testez une variation des ventes en Simulation. 3. Examinez une pièce signalée dans Audit. 4. Exportez la note calculée. 5. Vérifiez l’équilibre du bilan et le résultat dans États financiers. Les trois jeux de données sont indépendants : ils ne constituent pas les comptes d’une même entreprise.</p></details>
+<div class=grid id="cards"></div>
+<div class="grid charts"><article><div class=row><div><h2>Évolution mensuelle</h2><p>En milliers de DH</p></div><select id="metric" aria-label="Indicateur" onchange="draw()"><option>Chiffre d’affaires</option><option>Charges</option></select></div>
+<div id="plot"></div><div class=row><div class=row><span class="legend budget">Budget</span><span class=legend>Réalisé</span></div><small>Cliquez sur un mois pour le détailler</small></div></article>
+<article><h2>Répartition des charges</h2><p style="margin-bottom:20px">Part du réalisé par poste</p><div id="mix"></div><div id="note"></div></article></div>
+<article><div class=row><h2>Analyse des écarts</h2><p>Réalisé − budget · DH</p></div><div class=scroll><table><thead><tr><th>Poste</th><th>Budget</th><th>Réalisé</th><th>Écart</th><th>Écart relatif</th><th>Effet</th></tr></thead><tbody id="detail"></tbody></table></div></article>
+<footer><details><summary>Comprendre les calculs</summary><p>Résultat simplifié = chiffre d’affaires − achats − personnel − autres charges. Marge = résultat simplifié / chiffre d’affaires. Écart relatif = écart / valeur absolue du budget. Une baisse des charges est favorable. Un tiret indique une division par zéro. Aucun impôt ou poste supplémentaire n’est calculé. Le graphique annuel reste visible quel que soit le mois sélectionné.</p></details></footer>
+</div>
+<div id=scenario hidden><section><div><span class=over>Prévisions</span><h1>Simulation de résultat</h1><p id=base></p></div><button onclick="print()">Imprimer / PDF</button></section>
+<div class="grid sim"><article><h2>Hypothèses de variation</h2><p>Modifiez les montants réalisés de la période sélectionnée dans Pilotage.</p><div id=sliders></div><button onclick="resetSim()">Réinitialiser</button></article>
+<article><h2>Impact sur la rentabilité</h2><div id=forecast></div></article></div>
+<article><h2>Comparaison des scénarios</h2><div class=scroll><table><thead><tr><th>Indicateur</th><th>Réalisé</th><th>Simulation</th><th>Variation</th></tr></thead><tbody id=compare></tbody></table></div><p class=sub>Hypothèses indépendantes. Une hausse des ventes ne modifie les achats que si vous ajustez aussi leur curseur. Aucun chiffre du budget n’est remplacé.</p></article></div>
+<div id=audit hidden><section><div><span class=over>Contrôles comptables</span><h1>Audit du journal</h1><p id=astatus></p></div><div class=row><button class=primary onclick="editLog()">Importer / saisir</button><button onclick="exportLog()">↓ Rapport CSV</button><button onclick="print()">Imprimer / PDF</button></div></section>
+<div class=grid id=acards></div>
+<article><h2>Points de contrôle</h2><div class=hint id=diagnosis></div><details><summary>Règles de détection</summary><p>Une pièce regroupe les lignes de même référence et date. Le contrôle compare les débits et crédits au centime. Les doublons potentiels sont des pièces distinctes de même date, comptes, libellés et montants, ou des lignes identiques dans une pièce. Les références absentes, lignes sans montant, montants simultanés au débit et crédit et mouvements au moins égaux au seuil sont signalés. Un signal demande une vérification sur justificatif. Le journal est indépendant des données budgétaires.</p></details></article>
+<article style="margin-top:16px"><div class=row><h2>Journal des écritures</h2><label>Seuil par ligne (DH) <input id=limit type=number min=1 value=50000 onchange="review()"></label></div>
+<div class="row tools"><input type=search id=query placeholder="Compte, pièce, libellé…" aria-label="Recherche" oninput="listLog()"><select id=filter onchange="listLog()" aria-label="Contrôle"><option value="">Toutes les lignes</option><option>À vérifier</option><option>Déséquilibre</option><option>Doublon possible</option><option>Référence absente</option><option>Montant invalide</option><option>Seuil atteint</option><option>Sans signal</option></select><small id=count></small></div>
+<div class=scroll><table><thead><tr><th>Date</th><th>Pièce</th><th>Compte</th><th>Libellé</th><th>Débit</th><th>Crédit</th><th>Contrôle</th></tr></thead><tbody id=journal></tbody></table></div><div class="row tools noprint"><button id=prev onclick="offset-=50;listLog()">Précédent</button><small>Le rapport CSV contient toutes les lignes filtrées et leur numéro de ligne dans le fichier source.</small><button id=next onclick="offset+=50;listLog()">Suivant</button></div></article></div>
+<dialog id=logdialog><div class=row><h2>Importer le journal</h2><button onclick="document.getElementById('logdialog').close()">Fermer</button></div><p>Une ligne par mouvement, jusqu’à 10 000 lignes. Utilisez les en-têtes du modèle, les dates AAAA-MM-JJ et des montants positifs ou nuls. Pour Excel, utilisez la première feuille et des valeurs fixes. Vous pouvez aussi coller des cellules depuis Excel.</p>
+<div class="row tools"><button onclick="download('Journal.csv',example)">↓ Modèle CSV</button><button onclick="document.getElementById('ledgerfile').click()">Importer CSV / XLSX</button><input id=ledgerfile hidden type=file accept=".csv,.xlsx"><button onclick="$('raw').value=example">Exemple</button></div>
+<textarea id=raw aria-label="Écritures du journal" spellcheck=false></textarea><p id=lerror class=notice role=alert></p><button class=primary onclick="applyLog()">Analyser les écritures</button></dialog>
+<div id="reports" hidden>
+<style>
+#reports article{margin-bottom:14px}#reports p{font-size:14px;line-height:1.65;margin:7px 0}#reports h3{font-size:15px;margin:15px 0 4px}#reports .band{border-top:4px solid #1961ba}#reports .advice{border-left:3px solid #139484;padding:4px 12px;background:#eff9f7;color:#164743}#reports .row button{margin:1px}#reports #draft{white-space:pre-wrap;color:#17384e}#reports .tag{font-size:11px;color:#1b58a1;background:#edf5ff;padding:6px 9px;border-radius:6px}#reports .item{border-top:1px solid #e3eaf2;padding:10px 0}#reports .item b{display:block;margin-bottom:5px}#reports .item p{margin:3px 0}#reports .grid{align-items:start;gap:16px;margin-bottom:0}#reports h2{font-size:19px}#reports .ref{overflow-wrap:anywhere}#reports .row{gap:7px}
+@media(max-width:820px){#reports .grid{grid-template-columns:1fr}}
+@media(max-width:430px){nav button{padding:9px 6px}nav svg{display:none}}
+@media print{#reports .grid{display:block}#reports article{break-inside:auto}#reports .item{break-inside:avoid}#reports p{font-size:11px}}
+</style>
+<section><div><span class=over>Analyse locale</span><h1>Note de gestion et d’audit</h1><p id=scope></p></div>
+<div class="row noprint"><button onclick="saveNote()">↓ Texte</button><button class=primary onclick="print()">Imprimer / PDF</button></div></section>
+<article class=band><div class=row><h2>Synthèse</h2><span class=tag>Calculs vérifiables</span></div><p id=summary></p>
+<div class="row noprint"><button class=link onclick="page(0)">Changer de période</button><button class=link onclick="page(2)">Consulter le journal</button></div></article>
+<div class="grid sim"><article><span class=over>01 · Budget</span><h2>Commentaire de gestion</h2><div id=gtext></div></article>
+<article><span class=over>02 · Journal complet</span><h2>Recommandations d’audit</h2><div id=atext></div></article></div>
+<article><div class=row><h2>Montants atypiques</h2><span class=tag>Apprentissage non supervisé · k-NN</span></div><p id=outliers class=ref></p><small>Le modèle compare chaque montant aux trois montants les plus proches du même côté comptable, sur une échelle logarithmique. Il signale un éloignement supérieur à trois fois la distance médiane, avec un minimum de 0,35. Une valeur isolée peut être légitime.</small></article>
+<article id=aiBox><div class=row><h2>Rédaction assistée</h2><span class=tag id=astate></span></div>
+<div class=noprint><p id=ainfo role=status></p><div class=row><select id=voice aria-label="Type de rédaction"><option>Note courte pour la direction</option><option>Plan de contrôle pour l’auditeur</option><option>Explication pour un étudiant</option></select><button id=generate class=primary onclick="writeLocal()" disabled>Rédiger avec l’IA locale</button></div></div>
+<p id=draft></p></article>
+<small>Document de travail à valider sur justificatifs. Les commentaires chiffrés suivent des règles de calcul. Le journal et le budget sont deux sources indépendantes. Aucune écriture n’est modifiée.</small></div>
+<div id="balance" hidden>
+<style>
+#balance article{margin-bottom:14px;min-width:0}#balance .grid article{margin:0}#balance .row{gap:8px}#balance td{white-space:normal}#balance td+td{white-space:nowrap}#balance .sum{font-weight:bold;background:#ebf2fc;color:#164b93}#balance .end{font-weight:bold;background:#164a69;color:white}#balance .grid.sim{align-items:start}#balance small{display:block}#balance .hint{margin:0 0 14px}#balance summary{cursor:pointer;font-weight:600}#balance details p{margin-top:10px}#balance .tools button.chosen{background:#dae8ff;color:#134890;border-color:#9bbfea}#balance .tools{justify-content:start}#balance table{margin:8px 0}#balance #mapping td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:135px}#balance .ratio td:first-child{min-width:190px}#balErr{white-space:pre-wrap;margin:9px 0}#balInput{margin-top:8px}
+@media(max-width:910px){#balance .grid.sim{grid-template-columns:1fr}}
+@media print{#balance .balpage[hidden]{display:block!important}#balance .balpage{break-before:page}#balance article{break-inside:auto}#balance .balpage:first-of-type{break-before:auto}#balance #sheet{break-before:auto}#balance #mapping{display:none!important}#balance .grid.sim{grid-template-columns:1fr 1fr}#balance td{padding:6px}#balance small{font-size:10px}#balance .grid:not(.sim){grid-template-columns:repeat(4,1fr)}}
+</style>
+<section><div><span class=over>Maroc · Soldes de fin d’exercice</span><h1>États financiers</h1><p id=balsource></p></div>
+<div class=row><button class=primary onclick="editBal()">Importer la balance</button><button onclick="exportBal()">↓ États CSV</button><button onclick="print()">Imprimer / PDF</button></div></section>
+<div class=grid id=balstats></div><div class=hint id=balancecheck></div>
+<div class="row tools noprint" id=balbuttons><button onclick="balTab(0)">Bilan</button><button onclick="balTab(1)">CPC</button><button onclick="balTab(2)">Ratios</button><button onclick="balTab(3)">Comptes</button></div>
+<div id=sheet class=balpage><div class="grid sim"><article><h2>Actif net</h2><div id=assets></div></article><article><h2>Passif</h2><div id=liabs></div></article></div></div>
+<div class=balpage hidden><article><h2>Compte de produits et charges</h2><div id=income></div><p>Les charges sont présentées en montants à déduire. L’impôt correspond au solde du poste 67. Aucun taux n’est appliqué automatiquement.</p></article></div>
+<div class=balpage hidden><article><h2>Équilibre financier et rentabilité</h2><div class=scroll id=ratios></div><p>Les ratios sont calculés sur les soldes de clôture. Un tiret indique un dénominateur nul ou négatif. Les agrégats sont simplifiés et ne tiennent pas compte des échéanciers.</p></article></div>
+<div class=balpage id=mapping hidden><article><h2>Classement des comptes</h2><div class=scroll id=maptable></div></article></div>
+<article><details><summary>Périmètre et méthode</summary><p>Présentation pédagogique regroupée selon les rubriques du plan comptable marocain, hors secteurs spécifiques. La balance doit contenir les soldes après inventaire, avant virement des charges et produits au résultat. Le module ne passe aucune écriture. Le résultat net est inclus dans les capitaux propres. Les comptes correcteurs 28, 29, 39 et 59 diminuent les actifs concernés. Les comptes de liaison doivent être soldés. Les comptes 119 et de classe 8 non soldés sont refusés.</p><p>Vérifiez le sens des soldes et les reclassements, notamment les clients créditeurs, les fournisseurs débiteurs et les découverts. L’équilibre arithmétique ne garantit pas la conformité. Les états sont indépendants du budget et du journal. Cette synthèse ne remplace pas les états réglementaires.</p></details></article>
+</div>
+<dialog id=balDialog><div class=row><h2>Balance générale marocaine</h2><button onclick="$('balDialog').close()">Fermer</button></div>
+<p>Importez la première feuille Excel en valeurs fixes ou un CSV UTF-8 séparé par des points-virgules. Vous pouvez aussi coller quatre colonnes Excel. Conservez les en-têtes du modèle. Une ligne par compte, sans sous-totaux, avec un solde débiteur ou créditeur en DH.</p>
+<div class="row tools"><button onclick="download('Balance-Maroc.csv',balExample)">↓ Modèle CSV</button><button class=primary onclick="$('balFile').click()">Ouvrir CSV / XLSX</button><input id=balFile type=file hidden accept=".csv,.xlsx"><button onclick="$('balInput').value=balExample;$('balErr').textContent=''">Exemple</button></div>
+<textarea id=balInput spellcheck=false aria-label="Balance à analyser"></textarea><p id=balErr role=alert class=notice></p>
+<button class=primary onclick="applyBal()">Vérifier et calculer</button></dialog>
+</main><div id="paper14" hidden></div>
+<dialog id="editor"><div class=row><h2>Mes données · DH</h2><button onclick="$('editor').close()">Fermer</button></div><p>Saisissez les couples budget / réalisé ou importez un CSV ou un XLSX (première feuille, valeurs fixes) au format du modèle. Effacez toute la ligne pour exclure un mois. Les chiffres restent dans ce navigateur.</p>
+<div class=row style="margin:12px 0"><button onclick="csv(sample)">↓ Modèle CSV</button><button onclick="$('file').click()">Importer CSV / XLSX</button><input type=file hidden id=file accept=".csv,.xlsx"><button onclick="fill([])">Tout vider</button><button onclick="fill(sample)">Exemple</button></div>
+<div class=scroll><table id=edit></table></div><p id=error role=alert></p><button class=primary onclick="save()">Appliquer les données</button></dialog>
+<script>
+function folder(name,year){
+  name=name.trim().normalize('NFC').replace(/\s+/g,' ')
+  if(name.toLowerCase()==='démonstration')throw Error('Nom réservé au dossier exemple.')
+  if(!name||name.length>80||!/^\d{4}$/.test(String(year))||year<1900||year>2200)throw Error('Indiquez une entreprise et une année de 1900 à 2200.')
+  return {name,year:Number(year),id:JSON.stringify([name.toLowerCase(),Number(year)])}
+}
+const demoFolder={name:'Démonstration',year:2026,id:''}
+let folders=[demoFolder],active=demoFolder
+try{
+ const saved=JSON.parse(localStorage.cgFolders||'[]').map(f=>folder(f.name,f.year))
+ folders.push(...saved)
+ active=folders.find(f=>f.id===localStorage.cgSelected)||demoFolder
+}catch{if(typeof document.createElement==='function')alert('Liste des dossiers indisponible. Ouverture de la démonstration.')}
+function scoped(store,id){
+ const key=k=>id?'cg13:'+id+':'+k:k
+ return {getItem:k=>store.getItem(key(k)),setItem:(k,v)=>store.setItem(key(k),v),removeItem:k=>store.removeItem(key(k))}
+}
+function currentStore(){return scoped(localStorage,active.id)}
+function readLocal(k){return active.id?currentStore().getItem(k):localStorage[k]}
+function changeFolder(f){
+ try{localStorage.cgSelected=f.id;location.reload()}
+ catch{alert('Changement impossible. Vérifiez le stockage local.')}
+}
+function addFolder(){
+ try{
+  const f=folder($('firm').value,$('fiscal').value)
+  const saved=JSON.parse(localStorage.cgFolders||'[]')
+  if(saved.some(x=>folder(x.name,x.year).id===f.id))throw Error('Ce dossier existe déjà.')
+  localStorage.cgFolders=JSON.stringify([...saved,f])
+  changeFolder(f)
+ }catch(e){$('firmError').textContent=e.message}
+}
+function setupFolders(){
+ if(!document.createElement)return
+ folders.forEach((f,i)=>$('folders').add(new Option(f.name+' · '+f.year,i,false,f.id===active.id)))
+ $('fiscal').value=active.year
+ $('firm').value=active.id?active.name:''
+ $('printName').textContent=active.name+' · '+active.year
+}
+function checkYear(rows,year){
+ if(year&&rows.some(r=>Number(r[0].slice(0,4))!==year))throw Error('Le journal doit appartenir à l’exercice '+year+'.')
+}
+function sources(){
+ return [JSON.stringify(data)===JSON.stringify(sample)?'budget':'',rawLog===example?'journal':'',balraw===balExample?'balance':''].filter(Boolean)
+}
+function refreshSources(){
+ const items=sources()
+ $('sourceInfo').textContent=items.length?'Exemples encore affichés : '+items.join(', ')+'. Importez vos données avant diffusion.':'Dossier actif · données locales'
+}
+
+const $=id=>document.getElementById(id),months='Jan Fév Mar Avr Mai Juin Juil Août Sep Oct Nov Déc'.split(' '),names=['Chiffre d’affaires','Achats','Personnel','Autres charges','Total des charges','Résultat simplifié'];
+const sample=[220,248,234,297,279,314,329,303,365,347,391,427].map((v,i)=>[225+i*16,v,90+i*6,Math.round(v*.39),65+i,66+i,33+i,32+i*2].map(n=>n*1000));
+function validBudgetAmount(value){
+  return typeof value==='number' && Number.isFinite(value) && value>=0 &&
+    value<=999999999999.99 && Math.round(value*100)/100===value;
+}
+function validBudget(rows){
+  return Array.isArray(rows) && rows.length<=12 && rows.some(Boolean) &&
+    rows.every(row=>row===null || (Array.isArray(row) && row.length===8 && row.every(validBudgetAmount)));
+}
+function storageWarning(module){
+  const notice=$('storageNotice');
+  notice.hidden=false;
+  notice.textContent+=module+' : données locales indisponibles ou invalides. Exemple affiché. Vérifiez vos sauvegardes avant de remplacer les données. ';
+}
+let data=sample;
+try{
+  const raw=readLocal('capgestion');
+  if(raw!=null){
+    const stored=JSON.parse(raw);
+    if(validBudget(stored)) data=stored;
+    else storageWarning('Budget');
+  }
+}catch{storageWarning('Budget')}
+
+const fmt=x=>x==null?'—':x.toLocaleString('fr-FR',{maximumFractionDigits:2}),pct=x=>x==null?'—':fmt(x)+' %',signed=x=>(x>0?'+':'')+fmt(x);
+function totals(rows){let t=Array(8).fill(0);rows.filter(Boolean).forEach(r=>r.forEach((x,i)=>t[i]=Math.round((t[i]+x)*100)/100));for(let j=0;j<2;j++)t.push(Math.round((t[j+2]+t[j+4]+t[j+6])*100)/100);return [...t,Math.round((t[0]-t[8])*100)/100,Math.round((t[1]-t[9])*100)/100]}
+function init(){$('period').innerHTML='<option value="-1">Tous les mois</option>'+months.map((m,i)=>data[i]?'<option value="'+i+'">'+m+'</option>':'').join('');draw()}
+function draw(){
+let k=+$('period').value,t=totals(k<0?data:[data[k]]),demo=JSON.stringify(data)==JSON.stringify(sample);
+$('status').textContent=(demo?'Données de démonstration':'Mes données')+' · '+(k<0?data.filter(Boolean).length+' mois':months[k])+' · MAD';
+let margin=j=>t[j]?100*t[10+j]/t[j]:null;
+$('cards').innerHTML=[0,8,10,12].map(i=>{let m=i===12,a=m?margin(0):t[i],b=m?margin(1):t[i+1],d=a==null||b==null?null:b-a;return '<article class="'+(i==10?'focus':'')+'"><p>'+(m?'Taux de marge':names[i/2])+'</p><b class=big>'+(m?pct(b):fmt(b))+'</b><em class="'+((i==8?d>0:d<0)?'bad':'')+'">'+(d==null?'—':m?signed(d)+' pts':a?signed(d/Math.abs(a)*100)+' %':signed(d)+' DH')+'</em> <small> Budget '+(m?pct(a):fmt(a))+'</small></article>'}).join('');
+let j=$('metric').selectedIndex*8,series=months.map((m,i)=>totals([data[i]]).slice(j,j+2)),max=Math.max(1,...series.flat());
+$('plot').innerHTML=series.map(([a,b],i)=>'<button class=bar '+(!data[i]?'disabled':'')+' '+(!data[i]?'disabled':'')+' style="opacity:'+(k<0||k==i?1:.45)+'" onclick="pick('+i+')" title="'+months[i]+' · Budget '+fmt(a)+' · Réalisé '+fmt(b)+' DH"><i style="height:'+a/max*100+'%"></i><i style="height:'+b/max*100+'%"></i><span>'+months[i]+'</span><small style="bottom:calc('+Math.max(a,b)/max*100+'% + 2px)">'+(data[i]?Math.round(b/1000):'')+'</small></button>').join('');
+$('mix').innerHTML=[3,5,7].map(i=>{let p=t[9]?100*t[i]/t[9]:null;return '<div class=row>'+names[(i-1)/2]+'<b>'+pct(p)+'</b></div><div class=track><div class="'+(t[i]>t[i-1]?'red':'')+'" style="width:'+(p||0)+'%"></div></div>'}).join('');
+let worst=[0,2,4,6].map(i=>[names[i/2],(t[i+1]-t[i])*(i?-1:1)]).sort((a,b)=>a[1]-b[1])[0];
+$('note').textContent=worst[1]<0?'Le poste « '+worst[0]+' » réduit le résultat de '+fmt(-worst[1])+' DH par rapport au budget.':'Aucun poste ne pénalise le résultat par rapport au budget.';
+$('detail').innerHTML=names.map((n,i)=>{let a=t[i*2],b=t[i*2+1],d=b-a,good=i>0&&i<5?d<0:d>0;return '<tr><td>'+n+'</td><td>'+fmt(a)+'</td><td><b>'+fmt(b)+'</b></td><td>'+signed(d)+'</td><td>'+pct(a?d/Math.abs(a)*100:null)+'</td><td><em class="'+(good||!d?'':'bad')+'">'+(!d?'Conforme':good?'Favorable':'Défavorable')+'</em></td></tr>'}).join('')
+}
+function pick(i){if(!data[i])return;$('period').value=+$('period').value==i?-1:i;draw()}
+const head='Mois;CA_B;CA_R;Achats_B;Achats_R;Personnel_B;Personnel_R;Autres_B;Autres_R';
+function csv(rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+head+'\n'+months.map((m,i)=>rows[i]?[m,...rows[i]].join(';'):'').filter(Boolean).join('\n')],{type:'text/csv;charset=utf-8'}));a.download='CapGestion.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function openEdit(){fill(data);$('editor').showModal()}
+function fill(rows){$('error').textContent='';$('edit').innerHTML='<tr>'+head.split(';').map(h=>'<th>'+h.replace('_B',' budget').replace('_R',' réel')+'</th>').join('')+'</tr>'+months.map((m,i)=>'<tr><td>'+m+'</td>'+Array.from({length:8},(_,j)=>'<td><input inputmode=decimal aria-label="'+m+' '+head.split(';')[j+1]+'" value="'+(rows[i]?.[j]??'')+'"></td>').join('')+'</tr>').join('')}
+function parseRow(r,m){if(r.length!==8)throw Error(m+' · 8 montants attendus');return r.map(v=>{v=v.trim().replace(',','.');
+if(/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:\.\d{1,2})?$/.test(v))v=v.replace(/[ \u00a0\u202f]/g,'');if(!/^\d{1,12}(\.\d{1,2})?$/.test(v))throw Error(m+' · indiquez 8 montants positifs ou nuls, avec 2 décimales au maximum.');return Math.round(+v*100)})}
+function save(){try{let rows=Array.from($('edit').rows).slice(1).map((r,i)=>{let v=Array.from(r.querySelectorAll('input'),x=>x.value.trim());return v.some(Boolean)?parseRow(v,months[i]).map(x=>x/100):null});if(!rows.some(Boolean))throw Error('Renseignez au moins un mois.');data=rows;refreshSources();init();$('editor').close();try{currentStore().setItem('capgestion',JSON.stringify(data));refreshSources()}catch{alert('Stockage indisponible. Exportez le CSV avant de quitter.')}}catch(e){$('error').textContent=e.message}}
+$('file').onchange=async e=>{try{let lines=(await readSheet(e.target.files[0],9)).trim().split(/\r?\n/),rows=[];if(lines.shift()!==head||!lines.length)throw Error('Utilisez le modèle CSV avec les colonnes et le séparateur indiqués.');for(let l of lines){let [m,...r]=l.split(';'),i=months.indexOf(m);if(i<0||rows[i])throw Error('Mois inconnu ou en double · '+m);rows[i]=parseRow(r,m).map(x=>x/100)}fill(rows)}catch(err){$('error').textContent=err.message}finally{e.target.value=''}}
+const example=`Date;Piece;Compte;Libelle;Debit;Credit
+2026-01-02;AC001;6111;Marchandises;32000;0
+2026-01-02;AC001;4411;Fournisseur Atlas;0;32000
+2026-01-02;AC002;6111;Marchandises;32000;0
+2026-01-02;AC002;4411;Fournisseur Atlas;0;32000
+2026-01-05;VE033;3421;Client Amal;72000;0
+2026-01-05;VE033;7111;Vente;0;72000
+2026-01-08;BQ018;5141;Encaissement;18500;0
+2026-01-08;BQ018;3421;Client Amal;0;18000
+2026-01-14;OD010;6131;Loyer;8400;0
+2026-01-14;OD010;5141;Banque;0;8400
+2026-01-22;;6145;Annonce;1200;0
+2026-01-22;;5141;Banque;0;1200`.replace(/^2026-/gm,active.year+"-")
+function page(n){['pilot','scenario','audit','reports','balance','biz'].forEach((id,i)=>{$(id).hidden=i!==n;document.querySelectorAll('nav button')[i].classList.toggle('active',i===n)});if(n===1)simulate();if(n===2)review();if(n===3)makeNote();if(n===4)showBal();window.scrollTo(0,0)}
+function resetSim(){$('sliders').innerHTML=names.slice(0,4).map((n,i)=>'<div class="row tools"><label for="s'+i+'">'+n+'</label><b id="v'+i+'"></b><input id="s'+i+'" type=range min=-100 max=100 value=0 oninput="simulate()"></div>').join('');simulate()}
+function simulate(){
+let k=+$('period').value,t=totals(k<0?data:[data[k]]),r=t.slice(0,8);
+$('base').textContent=$('status').textContent;
+for(let i=0;i<4;i++){let a=+$('s'+i).value;$('v'+i).textContent=signed(a)+' %';r[i*2+1]=Math.round(r[i*2+1]*(100+a))/100}
+let f=totals([r]),d=f[11]-t[11];
+$('forecast').innerHTML='<p class=sub>Résultat simulé</p><b class=big>'+fmt(f[11])+' DH</b><em class="'+(d<0?'bad':'')+'">'+signed(d)+' DH par rapport au réalisé</em><div class=hint>'+(f[11]<0?'À charges constantes, il manque '+fmt(-f[11])+' DH de ventes pour atteindre l’équilibre.':'Les ventes couvrent les charges avec un excédent de '+fmt(f[11])+' DH.')+'</div><p>Taux de marge simulé</p><b class=big>'+pct(f[1]?100*f[11]/f[1]:null)+'</b><p>Écart au résultat budgété · '+signed(f[11]-t[10])+' DH</p>';
+$('compare').innerHTML=names.map((n,i)=>{let j=i*2+1;return '<tr><td>'+n+'</td><td>'+fmt(t[j])+'</td><td>'+fmt(f[j])+'</td><td>'+signed(f[j]-t[j])+'</td></tr>'}).join('')}
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function parseLog(s){
+let lines=s.trim().split(/\r?\n/),sep=lines[0].includes('\t')?'\t':';'
+if(lines.shift().split(sep).join(';')!==example.split('\n')[0]||!lines.length||lines.length>10000)throw Error('Utilisez les 6 en-têtes du modèle et 1 à 10 000 lignes.')
+return lines.map((l,i)=>{let a=l.split(sep).map(x=>x.trim()),[day,ref,acc,title]=a,err='Ligne '+(i+2)+' incorrecte. Vérifiez la date, le compte et les montants.'
+if(a.length!==6||!/^\d{4}-\d\d-\d\d$/.test(day)||isNaN(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day||!acc)throw Error(err)
+let amounts=a.slice(4).map(x=>{x=x.replace(/\s/g,'').replace(',','.')||'0';if(!/^\d{1,9}(\.\d{1,2})?$/.test(x))throw Error(err);return Math.round(+x*100)})
+return [day,ref,acc,title,...amounts]})}
+function auditRows(rows,limit){
+let groups=new Map(),seen=new Map(),flags=rows.map(()=>new Set()),diffs=[],copies=0,net=0;
+rows.forEach(([d,p,a,l,b,c],i)=>{if(!p)flags[i].add('Référence absente');if(!!b===!!c)flags[i].add('Montant invalide');if(Math.max(b,c)>=limit*100)flags[i].add('Seuil atteint');net+=b-c;if(!p)return;let key=JSON.stringify([d,p]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(i)})
+for(let ids of groups.values()){
+let delta=0,lines=new Map(),day=rows[ids[0]][0];
+for(let i of ids){let [d,p,a,l,b,c]=rows[i];delta+=b-c;let key=JSON.stringify([a,l.toLowerCase(),b,c]);if(lines.has(key)){flags[i].add('Doublon possible');flags[lines.get(key)].add('Doublon possible')}lines.set(key,i)}
+if(delta){diffs.push([rows[ids[0]][1],delta]);ids.forEach(i=>flags[i].add('Déséquilibre'))}
+let sig=JSON.stringify([day,ids.map(i=>{let [,,account,label,debit,credit]=rows[i];return JSON.stringify([account,label.toLowerCase(),debit,credit])}).sort()]);if(seen.has(sig)){copies++;[...ids,...seen.get(sig)].forEach(i=>flags[i].add('Doublon possible'))}else seen.set(sig,ids)}
+return {flags,diffs,copies,net,size:groups.size}}
+let rawLog=example,ledger=parseLog(example),check,offset=0,filtered=[],last=''
+try{let stored=readLocal('capJournal');if(stored){const parsed=parseLog(stored);checkYear(parsed,active.year);ledger=parsed;rawLog=stored}}catch{storageWarning('Journal')}
+function review(){
+let limit=Number($('limit').value);if(!(limit>=1))limit=50000;$('limit').value=limit;
+check=auditRows(ledger,limit);let {flags,diffs,copies,net,size}=check;
+$('astatus').textContent=(rawLog===example?'Journal de démonstration':'Journal importé')+' · '+size+' pièces référencées · MAD';
+$('acards').innerHTML=[['Lignes analysées',ledger.length],['Lignes à vérifier',flags.filter(f=>f.size).length],['Pièces déséquilibrées',diffs.length],['Écart débit − crédit',fmt(net/100)+' DH']].map(([n,v],i)=>'<article class="'+(i===1?'focus':'')+'"><p>'+n+'</p><b class=big>'+v+'</b></article>').join('');
+$('diagnosis').textContent=(diffs.length?'Vérifiez la pièce '+diffs[0][0]+' dont l’écart débit − crédit atteint '+signed(diffs[0][1]/100)+' DH. ':'Toutes les pièces référencées sont équilibrées. ')+(copies?copies+' copie(s) potentielle(s) de pièces. Comparez les justificatifs avant toute correction. ':'')+(flags.some(f=>f.has('Référence absente'))?'Les lignes sans référence sont exclues du rapprochement par pièce.':'');
+offset=0;listLog()}
+function listLog(){
+let q=$('query').value.toLowerCase(),f=$('filter').value,key=JSON.stringify([q,f]);if(last!==key)offset=0;last=key;
+filtered=ledger.map((r,i)=>i).filter(i=>{let a=check.flags[i];return (!f||(f==='À vérifier'?a.size:f==='Sans signal'?!a.size:a.has(f)))&&ledger[i].slice(0,4).join(' ').toLowerCase().includes(q)});
+let n=filtered.length;$('count').textContent=n?(offset+1)+'–'+Math.min(n,offset+50)+' / '+n:'Aucun résultat';$('prev').disabled=!offset;$('next').disabled=offset+50>=n;
+$('journal').innerHTML=filtered.slice(offset,offset+50).map(i=>{let r=ledger[i],a=check.flags[i];return '<tr>'+[...r.slice(0,4),fmt(r[4]/100),fmt(r[5]/100)].map(x=>'<td>'+esc(x||'—')+'</td>').join('')+'<td>'+(a.size?[...a].map(x=>'<em class=bad>'+x+'</em>').join(' '):'<em>Sans signal</em>')+'</td></tr>'}).join('')}
+function editLog(){$('raw').value=rawLog;$('lerror').textContent='';$('logdialog').showModal()}
+function applyLog(){try{let s=$('raw').value.trim(),rows=parseLog(s);checkYear(rows,active.year);ledger=rows;rawLog=s;refreshSources();$('filter').value=$('query').value='';review();$('logdialog').close();try{currentStore().setItem('capJournal',s);refreshSources()}catch{alert('Stockage indisponible. Conservez le fichier source.')}}catch(e){$('lerror').textContent=e.message}}
+function download(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function csvCell(value){let s=String(value??'');if(/^[\s\u0000-\u001f]*[=+@-]/.test(s)&&typeof value==='string')s="'"+s;return /[;"\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s}
+function auditCSV(rows,report,indices){return ['Ligne_source;'+example.split('\n')[0]+';Controle',...indices.map(i=>{let r=rows[i];return [i+2,...r.slice(0,4),r[4]/100,r[5]/100,[...report.flags[i]].join(' | ')||'Sans signal'].map(csvCell).join(';')})].join('\n')}
+function exportLog(){download('Audit.csv',auditCSV(ledger,check,filtered))}
+async function readSheet(file,cols){
+if(file.size>5000000)throw Error('Fichier limité à 5 Mo.')
+if(!/\.xlsx$/i.test(file.name))return (await file.text()).replace(/^\ufeff/,'')
+let buf=await file.arrayBuffer(),v=new DataView(buf),u=i=>v.getUint16(i,true),w=i=>v.getUint32(i,true),end=buf.byteLength-22,files=new Map(),decoder=new TextDecoder(),fail=()=>{throw Error('Classeur incompatible. Enregistrez les valeurs en CSV UTF-8 avec séparateur point-virgule.')};
+while(end>=0&&w(end)!==0x06054b50)end--;if(end<0)fail()
+for(let n=u(end+10),p=w(end+16);n--;){if(w(p)!==0x02014b50)fail();let name=decoder.decode(buf.slice(p+46,p+46+u(p+28)));files.set(name,p);p+=46+u(p+28)+u(p+30)+u(p+32)}
+async function xml(name){let p=files.get(name);if(p==null)fail();let j=w(p+42),start=j+30+u(j+26)+u(j+28),bytes=buf.slice(start,start+w(p+20));if(w(p+24)>12000000)fail()
+if(u(p+10)===8){let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')),size=0;bytes=await new Response(stream.pipeThrough(new TransformStream({transform(chunk,c){size+=chunk.length;if(size>12000000)fail();c.enqueue(chunk)}}))).arrayBuffer()}else if(u(p+10)!==0)fail();
+let doc=new DOMParser().parseFromString(decoder.decode(bytes),'application/xml');if(doc.querySelector('parsererror'))fail();return doc}
+let strings=files.has('xl/sharedStrings.xml')?Array.from((await xml('xl/sharedStrings.xml')).querySelectorAll('si'),x=>x.textContent):[];
+const book=await xml('xl/workbook.xml')
+const date1904=['1','true'].includes(book.querySelector('workbookPr')?.getAttribute('date1904'))
+const rid=book.querySelector('sheet')?.getAttribute('r:id')
+if(!rid)fail()
+const relations=await xml('xl/_rels/workbook.xml.rels')
+const target=Array.from(relations.querySelectorAll('Relationship')).find(x=>x.getAttribute('Id')===rid)?.getAttribute('Target')
+if(!target)fail()
+let sheet=await xml(target.startsWith('/')?target.slice(1):'xl/'+target),out=[];
+for(let row of sheet.querySelectorAll('row')){let r=Array(cols).fill('');
+for(let cell of row.querySelectorAll('c')){let col=cell.getAttribute('r').replace(/\d/g,''),k=col.charCodeAt(0)-65,type=cell.getAttribute('t'),x=cell.querySelector('v')?.textContent||'';
+if(cell.querySelector('f'))throw Error('Copiez les formules en valeurs fixes avant import.')
+if(type==='s')x=strings[+x];if(type==='inlineStr')x=cell.querySelector('is')?.textContent||'';if(!x)continue
+if(col.length!==1||k>=cols||/[;\r\n\t]/.test(x))fail()
+if(cols===6&&k===0&&(!type||type==='n')&&/^\d+(?:\.0+)?$/.test(x)){
+ const serial=Number(x)
+ // Le calendrier Excel 1900 comporte un 29 février fictif au numéro 60.
+ if(serial>2958465||(!date1904&&serial===60))fail()
+ const epoch=date1904?Date.UTC(1904,0,1):Date.UTC(1899,11,serial<60?31:30)
+ const date=new Date(epoch+serial*86400000)
+ if(date.getUTCFullYear()>9999)fail()
+ x=date.toISOString().slice(0,10)
+}
+r[k]=x}
+if(r.some(Boolean))out.push(r.join(';'))}
+return out.join('\n')}
+$('ledgerfile').onchange=async e=>{try{let s=await readSheet(e.target.files[0],6);parseLog(s);$('raw').value=s;$('lerror').textContent=''}catch(err){$('lerror').textContent=err.message}finally{e.target.value=''}}
+let note='',brief='',revision=0,activeModel
+const dh=x=>fmt(Math.round(x*100)/100)+' DH'
+function unusual(rows){
+ let result=[]
+ for(let j of [4,5]){
+ let xs=rows.map((r,i)=>({i,x:Math.log1p(r[j]/100)})).filter(o=>o.x>0&&!rows[o.i][9-j]).sort((a,b)=>a.x-b.x)
+ if(xs.length<6)continue
+ let ds=xs.map(({x},i)=>xs.slice(Math.max(0,i-3),i+4).map(o=>Math.abs(o.x-x)).sort((a,b)=>a-b)[3])
+ let sorted=ds.slice().sort((a,b)=>a-b),m=sorted.length>>1,cut=Math.max(.35,3*(sorted[m]+sorted[(ds.length-1)>>1])/2)
+ ds.forEach((d,i)=>{if(d>cut)result.push({id:xs[i].i,j,d})})
+ }
+ return result.sort((a,b)=>b.d-a.d)
+}
+function management(t){
+ let cents=x=>Math.round(x*100)/100,delta=cents(t[11]-t[10]),ratio=j=>t[j]?100*t[10+j]/t[j]:null
+ let headline='Le résultat simplifié atteint '+dh(t[11])+' pour un budget de '+dh(t[10])+'. '+(delta?'Il est '+(delta>0?'supérieur':'inférieur')+' de '+dh(Math.abs(delta))+' à la prévision.':'Il correspond au budget.')
+ let entries=[0,2,4,6].map((j,i)=>({label:names[i],value:cents((t[j+1]-t[j])*(j?-1:1)),tip:['Comparez les quantités vendues et les prix moyens au budget.','Rapprochez les prix facturés et les quantités achetées des prévisions.','Vérifiez les effectifs, les heures supplémentaires et les primes.','Ventilez les autres charges par fournisseur et vérifiez la période de rattachement des factures.'][i]})).filter(x=>x.value).sort((a,b)=>a.value-b.value)
+ let change=entries.map(e=>e.label+' ('+signed(e.value)+' DH)').join(' · ')
+ let text=[['Contribution au résultat',change?'Effet de chaque poste sur l’écart de résultat, économies comprises. '+change+'.':'Aucun écart sur les quatre postes.'],['Marge sur chiffre d’affaires',t[1]&&t[0]?'La marge réalisée est de '+pct(ratio(1))+' contre '+pct(ratio(0))+' au budget, soit '+signed(ratio(1)-ratio(0))+' points.':'La comparaison des marges est impossible car un chiffre d’affaires est nul.']]
+ let top=entries[0]
+ text.push(['Action prioritaire',top&&top.value<0?'Le poste « '+top.label+' » pèse pour '+dh(-top.value)+' sur le résultat. '+top.tip:'Aucun poste ne dégrade le résultat par rapport au budget. Vérifiez que les charges de la période sont toutes enregistrées.'])
+ return {headline,text}
+}
+function controls(rows,a,threshold){
+ let out=[],count=s=>a.flags.filter(x=>x.has(s)).length
+ if(a.diffs.length)out.push(['Déséquilibre',a.diffs.length+' pièce(s) déséquilibrée(s). La somme des écarts en valeur absolue atteint '+dh(a.diffs.reduce((s,x)=>s+Math.abs(x[1]),0)/100)+'. Rapprochez chaque contrepartie du justificatif avant correction.'])
+ for(let [key,tip] of [['Montant invalide','Contrôlez les lignes à zéro ou renseignées simultanément au débit et au crédit.'],['Référence absente','Retrouvez la référence sur le justificatif pour permettre le contrôle par pièce.'],['Doublon possible','Comparez les numéros de facture, les tiers et les preuves de règlement avant de conclure à un double enregistrement.'],['Seuil atteint','Vérifiez les autorisations et les pièces justificatives à partir de '+dh(threshold)+' par ligne.']]){
+ let n=count(key);if(n)out.push([key,n+' ligne(s) concernée(s). '+tip])}
+ if(!out.length)out.push(['Contrôles par règles','Aucun signal sur les règles testées. Vérifiez tout de même un échantillon avec les justificatifs.'])
+ return out
+}
+function makeNote(){
+ let id=++revision;if(activeModel)activeModel.destroy();activeModel=null
+ review()
+ let k=+$('period').value,mg=management(totals(k<0?data:[data[k]])),au=controls(ledger,check,+$('limit').value),u=unusual(ledger)
+ let scope='Pilotage · '+$('status').textContent+'  |  Audit · '+$('astatus').textContent+' · seuil '+dh(+$('limit').value)
+ let summary=mg.headline+' Dans le journal complet, '+check.flags.filter(x=>x.size).length+' ligne(s) sur '+ledger.length+' déclenchent au moins une règle de contrôle.'
+ let atypical=u.length?u.length+' mouvement(s) à examiner, par ordre d’isolement. '+u.slice(0,5).map(({id,j})=>'Ligne '+(id+1)+' · '+ledger[id][0]+' · '+(ledger[id][1]||'sans référence')+' · '+(j===4?'débit ':'crédit ')+dh(ledger[id][j]/100)).join(' / ')+'. Vérifiez le motif économique des montants avant toute décision.':'Aucun mouvement isolé détecté dans les groupes analysables.'
+ for(let j of [4,5])if(ledger.filter(r=>r[j]&&!r[9-j]).length<6)atypical+=' Analyse du '+(j===4?'débit':'crédit')+' indisponible, six mouvements valides sont nécessaires.'
+ $('scope').textContent=scope;$('summary').textContent=summary;$('outliers').textContent=atypical
+ function format(arr){return arr.map(([h,p])=>h+' — '+p).join('\n\n')}
+ function items(arr,links){return arr.map(([h,p],i)=>'<div class=item><b>'+esc(h)+'</b><p>'+esc(p)+'</p>'+(links&&h!=='Contrôles par règles'?'<button class="link noprint" onclick="showFlag(this)" data-flag="'+esc(h)+'">Voir les lignes →</button>':'')+'</div>').join('')}
+ $('gtext').innerHTML=items(mg.text,false);$('atext').innerHTML=items(au,true)
+ brief=scope+'\n'+summary+'\n\nGESTION\n'+format(mg.text)+'\n\nAUDIT DU JOURNAL COMPLET\n'+format(au)
+ note='CAP GESTION MAROC\n'+brief+'\n\nMONTANTS ATYPIQUES\n'+atypical+'\n\nSources indépendantes. Document de travail à valider sur justificatifs.'
+ $('draft').textContent='';$('generate').disabled=true;detectModel(id)
+}
+function showFlag(btn){$('query').value='';$('filter').value=btn.dataset.flag;page(2);$('filter').scrollIntoView({block:'center'})}
+function saveNote(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+note+($('draft').textContent?'\n\nBROUILLON IA À RELIRE\n'+$('draft').textContent:'')],{type:'text/plain;charset=utf-8'}));a.download='Note-CapGestion.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const opts={expectedInputs:[{type:'text',languages:['fr']}],expectedOutputs:[{type:'text',languages:['fr']}]}
+async function detectModel(id){
+ let state='unavailable';try{state=await globalThis.LanguageModel.availability(opts)}catch{}
+ if(id!==revision)return
+ let ok=['available','downloadable','downloading'].includes(state)
+ $('generate').disabled=!ok;$('generate').hidden=!ok;$('voice').hidden=!ok
+ $('astate').textContent=ok?'IA du navigateur':'Mode local sans génération'
+ $('ainfo').textContent=!ok?'Le modèle de rédaction en français est indisponible dans ce navigateur. Les commentaires calculés et la détection des montants atypiques restent disponibles.':state==='available'?'Seuls les constats agrégés sont fournis au modèle local. Relisez le texte avant diffusion.':'Le navigateur devra télécharger le modèle avant la première rédaction. Le téléchargement peut être volumineux.'
+ $('generate').textContent=state==='downloadable'?'Télécharger le modèle et rédiger':'Rédiger avec l’IA locale'
+}
+async function writeLocal(){
+ let id=revision,session;$('generate').disabled=true;$('draft').textContent='';$('ainfo').textContent='Préparation du modèle local…'
+ try{
+ session=await globalThis.LanguageModel.create(opts);if(id!==revision)return;activeModel=session
+ $('ainfo').textContent='Rédaction en cours…'
+ let text=await session.prompt('Rédige en français une note professionnelle de 120 mots maximum. Format demandé : '+$('voice').value+'. Utilise uniquement les faits suivants. Sépare pilotage et journal indépendant. N’invente aucun chiffre, aucune cause, aucune fraude. Propose deux vérifications concrètes. Texte brut.\n'+brief)
+ if(id!==revision)return
+ if(!text.trim())throw Error()
+ $('draft').textContent=text.trim();$('ainfo').textContent='Brouillon IA. Vérifiez les montants et les interprétations avant diffusion.'
+ }catch{if(id===revision)$('ainfo').textContent='Génération indisponible. La note calculée reste exportable.'}
+ finally{if(session)session.destroy();if(id===revision){activeModel=null;$('generate').disabled=false}}
+}
+const balExample=`Compte;Libelle;Debit;Credit
+1111;Capital social;0;400000
+1481;Emprunt bancaire;0;200000
+2332;Matériel et outillage;600000;0
+2833;Amortissements du matériel;0;100000
+3111;Marchandises;130000;0
+3421;Clients;170000;0
+4411;Fournisseurs;0;140000
+5141;Banque;100000;0
+6111;Achats de marchandises;550000;0
+6171;Rémunérations du personnel;200000;0
+6193;Dotations aux amortissements;40000;0
+6311;Intérêts des emprunts;10000;0
+6701;Impôt sur les bénéfices;40000;0
+7111;Ventes de marchandises;0;1000000`
+const sectionsMA={11:'Capitaux propres hors résultat',13:'Capitaux propres assimilés',14:'Dettes de financement',15:'Provisions durables',17:'Écarts de conversion passif durable',21:'Immobilisations en non-valeurs',22:'Immobilisations incorporelles',23:'Immobilisations corporelles',24:'Immobilisations financières',25:'Titres immobilisés',27:'Écarts de conversion actif durable',28:'Amortissements',29:'Dépréciations des immobilisations',31:'Stocks',34:'Créances circulantes',35:'Titres et valeurs de placement',37:'Écarts de conversion actif circulant',39:'Dépréciations de l’actif circulant',44:'Dettes du passif circulant',45:'Autres provisions pour risques et charges',47:'Écarts de conversion passif circulant',51:'Trésorerie actif',55:'Trésorerie passif',59:'Dépréciations de trésorerie',61:'Charges d’exploitation',63:'Charges financières',65:'Charges non courantes',67:'Impôts sur les résultats',71:'Produits d’exploitation',73:'Produits financiers',75:'Produits non courants'}
+function balanceMA(raw){
+ let lines=raw.replace(/^\ufeff/,'').trimStart().split(/\r?\n/).filter(x=>x.trim()),sep=lines[0]?.includes('\t')?'\t':';'
+ let norm=x=>x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ if(lines.length<2||lines.length>10001||lines.shift().split(sep).map(norm).join(';')!=='compte;libelle;debit;credit')throw Error('En-têtes attendus : Compte;Libelle;Debit;Credit. De 1 à 10 000 comptes.')
+ let rows=[],ids=new Set(),t={},D=0,C=0,ca=0,warn=[],hasCpc=false
+ for(let i=0;i<lines.length;i++){
+ let fields=lines[i].split(sep).map(x=>x.trim()),[code,title]=fields,key=code.slice(0,2)
+ function bad(s){throw Error('Ligne '+(i+2)+' · '+s)}
+ if(fields.length!==4||!/^\d{3,15}$/.test(code)||!title)bad('Vérifiez les quatre colonnes, le compte numérique et son libellé.')
+ if(ids.has(code))bad('Compte répété '+code+'. Regroupez ses soldes.');ids.add(code)
+ let [d,c]=fields.slice(2).map(x=>{x=x.replace(/\s/g,'').replace(',','.')||'0';if(!/^\d{1,12}(\.\d{1,2})?$/.test(x))bad('Montant invalide. Utilisez un solde positif ou nul, avec deux décimales maximum.');return Math.round(Number(x)*100)})
+ if(d&&c)bad('Deux soldes pour '+code+'. Utilisez les soldes finaux et non les mouvements.')
+ if(!d&&!c)continue
+ if(code.startsWith('119')||code[0]==='8')bad('Compte de résultat '+code+' non soldé. Utilisez la balance avant clôture des classes 6 et 7.')
+ if(!sectionsMA[key])bad('Rubrique non prise en charge pour le compte '+code+'. Vérifiez son classement.')
+ if((['34','51','31'].includes(key)&&c)||(['44','55','28','29','39','59'].includes(key)&&d))warn.push(code)
+ D+=d;C+=c;if(!Number.isSafeInteger(D)||!Number.isSafeInteger(C))bad('Totaux trop élevés.')
+ let amount=d-c;t[key]=(t[key]||0)+amount
+ if(/^(711|712)/.test(code))ca-=amount
+ if(/^[67]/.test(code))hasCpc=true
+ rows.push([code,title,d,c,sectionsMA[key]])}
+ if(!rows.length)throw Error('Aucun solde non nul.')
+ if(D!==C)throw Error('Balance déséquilibrée. Débit '+dh(D/100)+' · crédit '+dh(C/100)+' · écart '+signed((D-C)/100)+' DH. Corrigez les soldes avant import.')
+ if(!hasCpc)throw Error('Aucun compte de gestion non soldé. Importez la balance avant clôture pour calculer le CPC.')
+ const sum=(...keys)=>keys.reduce((v,k)=>v+(t[k]||0),0)
+ let op=-sum(71,61),fin=-sum(73,63),nc=-sum(75,65),pre=op+fin+nc,net=pre-sum(67),fixed=sum(21,22,23,24,25,27,28,29),cur=sum(31,34,35,37,39),cash=sum(51,59),assets=fixed+cur+cash,equity=-sum(11)+net,stable=equity-sum(13,14,15,17),short=-sum(44,45,47),liabs=stable+short-sum(55),fr=stable-fixed,bfr=cur-short,tn=cash+sum(55)
+ if(assets!==liabs||fr-bfr!==tn)throw Error('Contrôle interne des états non satisfait.')
+ let A=[['Immobilisations brutes et écarts',sum(21,22,23,24,25,27)],['Amortissements et dépréciations',sum(28,29)],['Actif immobilisé net',fixed,1],['Stocks bruts',sum(31)],['Créances brutes',sum(34)],['Placements et écarts',sum(35,37)],['Dépréciations du circulant',sum(39)],['Actif circulant hors trésorerie',cur,1],['Trésorerie actif nette de dépréciations',cash,1],['Total actif',assets,2]]
+ let P=[['Capitaux propres hors résultat',-sum(11)],['Résultat net de l’exercice',net],['Capitaux propres',equity,1],['Capitaux propres assimilés',-sum(13)],['Dettes de financement',-sum(14)],['Provisions durables et écarts',-sum(15,17)],['Financement permanent',stable,1],['Passif circulant hors trésorerie',short,1],['Trésorerie passif',-sum(55),1],['Total passif',liabs,2]]
+ let R=[['Chiffre d’affaires net · 711 et 712',ca],['Autres produits d’exploitation',-sum(71)-ca],['Total produits d’exploitation',-sum(71),1],['Charges d’exploitation',sum(61)],['Résultat d’exploitation',op,1],['Produits financiers',-sum(73)],['Charges financières',sum(63)],['Résultat financier',fin,1],['Résultat courant',op+fin,1],['Produits non courants',-sum(75)],['Charges non courantes',sum(65)],['Résultat non courant',nc,1],['Résultat avant impôts',pre,1],['Impôts sur les résultats',sum(67)],['Résultat net de l’exercice',net,2]]
+ let div=(x,y,k=100)=>y>0?x/y*k:null
+ let ratios=[['Fonds de roulement','Financement permanent − actif immobilisé net',fr/100,'DH'],['Besoin en fonds de roulement','Actif circulant − passif circulant, hors trésorerie',bfr/100,'DH'],['Trésorerie nette','FR − BFR',tn/100,'DH'],['Liquidité générale','(Actif circulant + trésorerie actif) / (passif circulant + trésorerie passif)',div(cur+cash,short-sum(55),1),'×'],['Autonomie financière','Capitaux propres / total actif',div(equity,assets),'%'],['Endettement financier','(Dettes de financement + trésorerie passif) / capitaux propres',div(-sum(14,55),equity),'%'],['Marge d’exploitation','Résultat d’exploitation / chiffre d’affaires',div(op,ca),'%'],['Marge nette','Résultat net / chiffre d’affaires',div(net,ca),'%'],['Rentabilité financière','Résultat net / capitaux propres de clôture',div(net,equity),'%']]
+ return {A,P,R,ratios,rows,D,net,assets,ca,tn,warn}
+}
+let balraw=balExample,bal=balanceMA(balExample)
+try{if(readLocal('maBalance')){bal=balanceMA(readLocal('maBalance'));balraw=readLocal('maBalance')}}catch{storageWarning('Balance')}
+function balTab(n){document.querySelectorAll('#balance .balpage').forEach((p,i)=>p.hidden=n!==i);document.querySelectorAll('#balbuttons button').forEach((b,i)=>b.classList.toggle('chosen',i===n))}
+function showBal(){
+ let b=bal
+ $('balsource').textContent=(balraw===balExample?'Données de démonstration':'Balance importée')+' · '+b.rows.length+' soldes non nuls · DH'
+ $('balstats').innerHTML=['Total du bilan','Chiffre d’affaires','Résultat net','Trésorerie nette'].map((label,i)=>'<article class="'+(i===2?'focus':'')+'"><p>'+label+'</p><b class=big>'+fmt([b.assets,b.ca,b.net,b.tn][i]/100)+'</b></article>').join('')
+ $('balancecheck').textContent='Débit = crédit = '+dh(b.D/100)+' · Actif = passif = '+dh(b.assets/100)+'. '+(b.warn.length?'Sens des soldes à vérifier pour '+b.warn.slice(0,10).join(', ')+'.':'Le résultat du CPC est repris une seule fois au passif.')
+ for(let [id,arr] of [['assets',b.A],['liabs',b.P],['income',b.R]])$(id).innerHTML='<table><tbody>'+arr.map(([n,v,k])=>'<tr class="'+(k===1?'sum':k===2?'end':'')+'"><td>'+n+'</td><td>'+fmt(v/100)+'</td></tr>').join('')+'</tbody></table>'
+ $('ratios').innerHTML='<table class=ratio>'+b.ratios.map(([n,f,v,u])=>'<tr><td><b>'+n+'</b><small>'+f+'</small></td><td>'+(v==null?'—':fmt(v)+' '+u)+'</td></tr>').join('')+'</table>'
+ $('maptable').innerHTML='<table><tr><th>Compte</th><th>Libellé</th><th>Débit</th><th>Crédit</th><th>Rubrique</th></tr>'+b.rows.map(([c,l,d,k,r])=>'<tr><td>'+c+'</td><td>'+esc(l)+'</td><td>'+fmt(d/100)+'</td><td>'+fmt(k/100)+'</td><td>'+r+'</td></tr>').join('')+'</table>'
+ balTab(0)
+}
+function editBal(){$('balInput').value=balraw;$('balErr').textContent='';$('balDialog').showModal()}
+function applyBal(){try{let raw=$('balInput').value;bal=balanceMA(raw);balraw=raw;refreshSources();showBal();$('balDialog').close();try{currentStore().setItem('maBalance',raw);refreshSources()}catch{alert('Stockage indisponible. Gardez la balance source.')}}catch(e){$('balErr').textContent=e.message}}
+$('balFile').onchange=async e=>{try{let raw=await readSheet(e.target.files[0],4);$('balInput').value=raw;balanceMA(raw);$('balErr').textContent=''}catch(err){$('balErr').textContent=err.message}finally{e.target.value=''}}
+function exportBal(){let n=x=>x==null?'':x.toFixed(2).replace('.',',');let content=['État;Indicateur;Valeur;Unité'];for(let [type,arr] of [['Actif',bal.A],['Passif',bal.P],['CPC',bal.R]])for(let [l,v] of arr)content.push([type,l,n(v/100),'DH'].join(';'));for(let [l,f,v,u] of bal.ratios)content.push(['Ratios',l,n(v),u].join(';'));download('Etats-Maroc.csv',content.join('\n'))}
+function blank14(){return {people:[],docs:[],moves:[],opening:0,rate:0,issuer:''}}
+function require14(condition,message){if(!condition)throw Error(message)}
+function text14(s,max,optional=false){
+ require14(typeof s==='string'&&s.length<=max&&(optional||s.trim()),'Texte manquant ou trop long.')
+ return s.trim()
+}
+function cents14(s,signed=false){
+ const v=String(s).trim().replace(',','.')
+ require14(/^-?\d{1,10}(\.\d{1,2})?$/.test(v)&&(signed||!v.startsWith('-')),'Montant invalide : deux décimales au maximum.')
+ return Math.round(Number(v)*100)
+}
+function int14(n,max=999999999999,min=0){
+ require14(Number.isSafeInteger(n)&&n>=min&&n<=max,'Valeur hors limites ou précision incorrecte.')
+ return n
+}
+function dayOK(d){
+ require14(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number(d.slice(0,4))===active.year&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d,'Date invalide ou hors exercice '+active.year+'.')
+}
+function personOK(p){
+ require14(['Client','Fournisseur'].includes(p.kind),'Type de contact invalide.')
+ text14(p.name,120);text14(p.info,140,true);text14(p.address,250,true)
+ require14(typeof p.ice==='string'&&/^(?:\d{15})?$/.test(p.ice),'ICE : 15 chiffres ou champ vide.')
+}
+function price14(lines){
+ require14(Array.isArray(lines)&&lines.length&&lines.length<=100,'Ajoutez de 1 à 100 lignes.')
+ let ht=0,tax=0
+ for(const l of lines){
+  text14(l.label,180);int14(l.qty,1000000,1);int14(l.price);int14(l.rate,10000)
+  const net=int14(l.qty*l.price)
+  ht+=net;tax+=Number((BigInt(net)*BigInt(l.rate)+5000n)/10000n)
+ }
+ return {ht,tax,total:int14(ht+tax)}
+}
+function number14(d,i){return (d.type==='Facture'?'FAC':'DEV')+'-'+active.year+'-'+String(i+1).padStart(4,'0')}
+function audit14(b){
+ require14(b&&Array.isArray(b.people)&&Array.isArray(b.docs)&&Array.isArray(b.moves),'Données commerciales invalides.')
+ int14(b.opening,999999999999,-999999999999);int14(b.rate,10000);text14(b.issuer,300,true)
+ const names=new Set(),converted=new Set(),due=[]
+ b.people.forEach(p=>{
+  personOK(p);const key=p.kind+':'+p.name.trim().toLowerCase()
+  require14(!names.has(key),'Ce contact existe déjà.');names.add(key)
+ })
+ let sales=0,received=0,paid=0
+ b.docs.forEach((d,i)=>{
+  dayOK(d.date);int14(d.client,b.people.length-1);personOK(d.buyer)
+  require14(b.people[d.client].kind==='Client'&&d.buyer.kind==='Client'&&['Devis','Facture'].includes(d.type),'Client ou document invalide.')
+  text14(d.note,300,true);text14(d.issuer,300,true)
+  const amount=price14(d.lines).total
+  require14(amount>0,'Le montant TTC doit être positif.')
+  if(d.source!==null){
+   int14(d.source,i-1);const q=b.docs[d.source]
+   require14(d.type==='Facture'&&q.type==='Devis'&&q.client===d.client&&d.date>=q.date&&!converted.has(d.source)&&JSON.stringify(q.lines)===JSON.stringify(d.lines),'Conversion du devis invalide ou déjà effectuée.')
+   converted.add(d.source)
+  }
+  due[i]=d.type==='Facture'?amount:0;sales+=due[i]
+ })
+ b.moves.forEach(m=>{
+  dayOK(m.date);text14(m.memo,160);int14(m.amount,999999999999,1)
+  require14(['Encaissement','Décaissement'].includes(m.kind),'Sens du mouvement invalide.')
+  const incoming=m.kind==='Encaissement'
+  if(m.person!==null){
+   int14(m.person,b.people.length-1)
+   require14(b.people[m.person].kind===(incoming?'Client':'Fournisseur'),'Contact incompatible avec ce mouvement.')
+  }
+  if(m.invoice!==null){
+   int14(m.invoice,b.docs.length-1);const d=b.docs[m.invoice]
+   require14(incoming&&d.type==='Facture'&&m.person===d.client&&m.date>=d.date,'Règlement incompatible avec la facture.')
+   require14(m.amount<=due[m.invoice],'Le règlement dépasse le solde dû.')
+   due[m.invoice]-=m.amount
+  }
+  if(incoming)received+=m.amount;else paid+=m.amount
+ })
+ const cash=b.opening+received-paid,outstanding=due.reduce((a,n)=>a+n,0)
+ for(const v of [sales,received,paid,cash,outstanding,b.opening+received])require14(Number.isSafeInteger(v),'Cumul trop élevé.')
+ return {sales,received,paid,cash,outstanding,due,converted}
+}
+let business=blank14(),previous14=null,locked14=false,editing14=-1
+try{
+ previous14=readLocal('business14')??null
+ if(previous14!==null){const saved=JSON.parse(previous14);audit14(saved);business=saved}
+}catch{locked14=true;storageWarning('Gestion commerciale : saisie bloquée')}
+function persist14(next,store,expected){
+ audit14(next)
+ require14(store.getItem('business14')===expected,'Dossier modifié dans un autre onglet. Rechargez la page.')
+ const raw=JSON.stringify(next)
+ store.setItem('business14',raw);return raw
+}
+function msg14(s,ok=false){
+ $('bizMsg').textContent=s;$('bizMsg').className='msg'+(ok?' ok':'')
+ if(s)$('bizMsg').scrollIntoView({block:'nearest'})
+}
+function update14(fn){
+ try{
+  require14(!locked14,'Stockage indisponible ou données illisibles.')
+  const next=JSON.parse(JSON.stringify(business))
+  fn(next);previous14=persist14(next,currentStore(),previous14);business=next
+ }catch(e){msg14(e.message);return false}
+ render14();msg14('Enregistrement effectué.',true);return true
+}
+const safe14=v=>esc(String(v)), dh14=n=>(n/100).toLocaleString('fr-MA',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH'
+function bizTab(i){
+ for(let j=0;j<3;j++){$('pane'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))}
+ msg14('')
+}
+function editContact(i){
+ editing14=i;const p=business.people[i]
+ $('contactTitle').textContent=p?'Modifier le contact':'Nouveau contact'
+ $('kind14').value=p?.kind||'Client';$('kind14').disabled=!!p
+ for(const [id,k] of [['name14','name'],['phone14','info'],['addr14','address'],['ice14','ice']])$(id).value=p?.[k]||''
+ if(i>=0)$('name14').focus()
+}
+function saveContact(e){
+ e.preventDefault()
+ if(update14(b=>{b.people[editing14<0?b.people.length:editing14]={kind:$('kind14').value,name:$('name14').value.trim(),info:$('phone14').value.trim(),address:$('addr14').value.trim(),ice:$('ice14').value.trim()}}))editContact(-1)
+}
+function defaultRate14(){
+ for(const row of $('lines14').children){
+  const rate=row.querySelectorAll('input')[3]
+  if(!rate.dataset.custom)rate.value=$('rate14').value
+ }
+ preview14()
+}
+function addLine(){
+ const row=document.createElement('div');row.className='line14'
+ row.innerHTML='<label>Désignation<input maxlength="180" required></label><label>Quantité<input type="number" min="1" max="1000000" step="1" value="1" required></label><label>Prix unitaire HT<input inputmode="decimal" required></label><label>TVA (%)<input inputmode="decimal" required></label><button type="button" aria-label="Supprimer la ligne" onclick="this.parentNode.remove();preview14()">×</button>'
+ const rate=row.querySelectorAll('input')[3]
+ rate.value=$('rate14').value
+ rate.oninput=()=>{rate.dataset.custom='yes'}
+ $('lines14').appendChild(row)
+}
+function formLines(){
+ return Array.from($('lines14').children,r=>{
+  const [label,qty,price,rate]=Array.from(r.querySelectorAll('input'),i=>i.value.trim())
+  return {label,qty:Number(qty),price:cents14(price),rate:cents14(rate)}
+ })
+}
+function preview14(){
+ try{const v=price14(formLines());$('total14').textContent='HT '+dh14(v.ht)+' · TVA '+dh14(v.tax)+' · TTC '+dh14(v.total)}
+ catch(e){$('total14').textContent=e.message}
+}
+function saveDoc(e){
+ e.preventDefault()
+ if(update14(b=>{
+  require14($('client14').value!=='','Ajoutez un client avant de créer un document.')
+  const client=Number($('client14').value)
+  b.rate=cents14($('rate14').value);b.issuer=$('issuer14').value.trim()
+  b.docs.push({type:$('type14').value,client,buyer:{...b.people[client]},date:$('day14').value,lines:formLines(),issuer:b.issuer,note:$('note14').value.trim(),source:null})
+ })){
+  $('lines14').innerHTML='';$('note14').value='';$('total14').textContent='';addLine()
+ }
+}
+function convert14(i){
+ const date=prompt('Date de la facture (AAAA-MM-JJ)',business.docs[i].date)
+ if(date!==null)update14(b=>b.docs.push({...b.docs[i],date,type:'Facture',source:i}))
+}
+function saveOpening(e){e.preventDefault();update14(b=>{b.opening=cents14($('opening14').value,true)})}
+function nullable14(id){return $(id).value===''?null:Number($(id).value)}
+function saveMove(e){
+ e.preventDefault()
+ if(update14(b=>b.moves.push({kind:$('direction14').value,date:$('moveDate14').value,amount:cents14($('amount14').value),memo:$('memo14').value.trim(),person:nullable14('person14'),invoice:nullable14('invoice14')}))){
+  $('memo14').value='';$('amount14').value=''
+ }
+}
+function options14(kind){return business.people.map((p,i)=>p.kind===kind?'<option value="'+i+'">'+safe14(p.name)+'</option>':'').join('')}
+function paymentOptions(){
+ const incoming=$('direction14').value==='Encaissement',a=audit14(business)
+ $('invoice14').disabled=!incoming
+ $('invoice14').innerHTML='<option value="">Sans facture</option>'+(incoming?business.docs.map((d,i)=>a.due[i]?'<option value="'+i+'">'+number14(d,i)+' · '+safe14(d.buyer.name)+' · '+dh14(a.due[i])+'</option>':'').join(''):'')
+ $('person14').innerHTML='<option value="">Sans contact</option>'+options14(incoming?'Client':'Fournisseur')
+ $('person14').disabled=false
+}
+function pickInvoice(){
+ const i=nullable14('invoice14');$('person14').disabled=i!==null
+ if(i!==null){$('person14').value=business.docs[i].client;$('amount14').value=(audit14(business).due[i]/100).toFixed(2)}
+ else{$('person14').value='';$('amount14').value=''}
+}
+function table14(labels,rows){
+ return rows.length?'<table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p>Aucune donnée pour cet exercice.</p>'
+}
+function render14(){
+ const a=audit14(business)
+ $('fig14').innerHTML=[['Facturé TTC',a.sales],['Reste à encaisser',a.outstanding],['Décaissements',a.paid],['Trésorerie',a.cash]].map(([l,v])=>'<div>'+l+'<b>'+dh14(v)+'</b></div>').join('')
+ $('contacts14').innerHTML=table14(['Nom','Type','Contact','ICE','Action'],business.people.map((p,i)=>[safe14(p.name),p.kind,safe14(p.info),safe14(p.ice),'<button onclick="editContact('+i+')">Modifier</button>']))
+ const selected=$('client14').value
+ $('client14').innerHTML='<option value="">Choisir un client</option>'+options14('Client')
+ $('client14').value=selected
+ $('docs14').innerHTML=table14(['N°','Date','Client','TTC','Situation','Actions'],business.docs.map((d,i)=>[number14(d,i),d.date,safe14(d.buyer.name),dh14(price14(d.lines).total),d.type==='Facture'?(a.due[i]?'Dû : '+dh14(a.due[i]):'Réglée'):(a.converted.has(i)?'Converti':'Devis'),'<button onclick="print14('+i+')">Imprimer / PDF</button> '+(d.type==='Devis'&&!a.converted.has(i)?'<button onclick="convert14('+i+')">Facturer</button>':'')]).reverse())
+ $('opening14').value=(business.opening/100).toFixed(2)
+ $('cash14').textContent='Solde : '+dh14(a.cash)+' · Entrées : '+dh14(a.received)+' · Sorties : '+dh14(a.paid)
+ $('moves14').innerHTML=table14(['Date','Libellé','Contact','Pièce','Montant'],business.moves.map(m=>[m.date,safe14(m.memo),safe14(business.people[m.person]?.name||'—'),m.invoice===null?'—':number14(business.docs[m.invoice],m.invoice),dh14(m.kind==='Encaissement'?m.amount:-m.amount)]).reverse())
+ paymentOptions()
+}
+function paperHTML(b,i){
+ const d=b.docs[i],v=price14(d.lines),p=d.buyer
+ return '<div class="head14"><div><h2>'+safe14(active.name)+'</h2>'+safe14(d.issuer)+'</div><div><h2>'+d.type+'</h2>'+number14(d,i)+'<br>'+d.date+'</div></div><h3>Client · '+safe14(p.name)+'</h3>'+[p.address,p.info,p.ice?'ICE '+p.ice:''].filter(Boolean).map(safe14).join('<br>')+
+ table14(['Désignation','Qté','PU HT','TVA','Total HT'],d.lines.map(l=>[safe14(l.label),l.qty,dh14(l.price),(l.rate/100)+' %',dh14(l.price*l.qty)]))+
+ '<div class="foot14">Total HT · '+dh14(v.ht)+'<br>TVA · '+dh14(v.tax)+'<br><b>Total TTC · '+dh14(v.total)+'</b>'+(d.type==='Facture'?'<br>Reste dû · '+dh14(audit14(b).due[i]):'')+'</div><p>'+safe14(d.note)+'</p>'
+}
+function print14(i){
+ $('paper14').innerHTML=paperHTML(business,i)
+ const title=document.title
+ document.title=number14(business.docs[i],i);$('paper14').hidden=false;document.body.classList.add('invoice14')
+ try{window.print()}finally{document.body.classList.remove('invoice14');$('paper14').hidden=true;document.title=title}
+}
+function setup14(){
+ if(!document.createElement)return
+ const now=new Date(),date=now.getFullYear()===active.year?new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10):active.year+'-01-01'
+ $('day14').value=$('moveDate14').value=date
+ $('rate14').value=business.rate/100;$('issuer14').value=business.issuer
+ render14();addLine();bizTab(0)
+ if(locked14)msg14('Données commerciales indisponibles.')
+}
+
+function snapshot(){
+  return {format:'cap-gestion/2',business,company:active.name,year:active.year,budget:data,journal:rawLog,balance:balraw};
+}
+function exportBackup(){
+  if(locked14)return alert('Sauvegarde bloquée : données commerciales illisibles.')
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
+  a.download='Cap-Gestion-1.4-'+active.name.replace(/[^a-z0-9À-ÿ-]/gi,'_')+'-'+active.year+'-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function validateBackup(b){
+  if(!['cap-gestion/1','cap-gestion/2'].includes(b?.format)||!validBudget(b.budget)||
+    typeof b.journal!=='string'||typeof b.balance!=='string')
+    throw Error('Format ou budget invalide.');
+  if(b.format==='cap-gestion/2'){
+    require14(typeof b.company==='string'&&b.year===active.year,'Exercice différent.')
+    audit14(b.business)
+  }else require14(!('business' in b),'Format commercial incohérent.')
+  const entries=parseLog(b.journal);
+  checkYear(entries,active.year);
+  if(b.year!=null&&b.year!==active.year)throw Error('Exercice différent.');
+  if(b.company!=null&&b.company.toLowerCase()!==active.name.toLowerCase())throw Error('Entreprise différente.');
+  const statement=balanceMA(b.balance);
+  return (b.company||'Sauvegarde 1.2')+' → '+active.name+' · '+active.year+' · '+b.budget.filter(Boolean).length+' mois de budget · '+entries.length+
+    ' lignes de journal · Actif : '+(statement.assets/100).toFixed(2)+' DH · '+(b.format==='cap-gestion/2'?b.business.people.length+' contacts, '+b.business.docs.length+' documents, '+b.business.moves.length+' mouvements (remplacement complet)':'Ancienne sauvegarde : données commerciales conservées');
+}
+function persistBackup(b,store){
+  validateBackup(b);
+  const records=[['capgestion',JSON.stringify(b.budget)],['capJournal',b.journal],['maBalance',b.balance]];
+  if(b.format==='cap-gestion/2')records.push(['business14',JSON.stringify(b.business)])
+  const old=records.map(([key])=>store.getItem(key));
+  let count=0;
+  try{
+    for(const [key,value] of records){store.setItem(key,value);count++}
+  }catch(error){
+    while(count>0){
+      const i=--count,key=records[i][0];
+      if(old[i]===null)store.removeItem(key);
+      else store.setItem(key,old[i]);
+    }
+    throw error;
+  }
+}
+let pendingBackup=null;
+$('restoreFile').onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  try{
+    if(file.size>32000000)throw Error('Sauvegarde trop volumineuse (32 Mo maximum).');
+    const b=JSON.parse(await file.text());
+    $('preview').textContent=validateBackup(b);
+    pendingBackup=b;
+    $('backupError').textContent='';
+    $('restoreDialog').showModal();
+  }catch(err){pendingBackup=null;alert('Restauration refusée. '+err.message)}
+  finally{e.target.value=''}
+};
+function commitBackup(){
+  try{persistBackup(pendingBackup,currentStore())}
+  catch(err){$('backupError').textContent='Restauration impossible. Vérifiez le stockage. '+err.message;return}
+  location.reload();
+}
+function reportTables(){
+ const intro=[active.name,String(active.year),'MAD',sources().length?'Exemples : '+sources().join(', '):'']
+ const t=totals(data)
+ const overview=[intro,['Indicateur','Budget','Réalisé','Écart'],...['Chiffre d’affaires','Achats','Personnel','Autres charges','Charges totales','Résultat'].map((label,i)=>[label,t[2*i],t[2*i+1],Math.round((t[2*i+1]-t[2*i])*100)/100])]
+ const monthly=[intro,head.split(';'),...months.flatMap((m,i)=>data[i]?[[m,...data[i]]]:[])]
+ const journal=[intro,example.split('\n')[0].split(';'),...ledger.map(r=>[...r.slice(0,4),r[4]/100,r[5]/100])]
+ const states=[intro,['État','Indicateur','Valeur','Unité']]
+ for(const [type,rows] of [['Actif',bal.A],['Passif',bal.P],['CPC',bal.R]])for(const [label,v] of rows)states.push([type,label,v==null?'':v/100,'DH'])
+ for(const [label,,v,u] of bal.ratios)states.push(['Ratios',label,v??'',u])
+ return {'Synthèse':overview,Budget:monthly,Journal:journal,'États financiers':states}
+}
+// Archive ZIP sans compression, avec CRC-32 pour chaque partie Open XML.
+function pack(parts){
+ const enc=new TextEncoder(),entries=[],directory=[]
+ const bytes=(...xs)=>Uint8Array.from(xs.flat())
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)]
+ let offset=0,size=0
+ for(const [path,content] of Object.entries(parts)){
+  const name=enc.encode(path),body=enc.encode(content)
+  let crc=-1
+  for(const b of body){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const info=[...u16(20),...u16(0),...u16(0),...u16(0),...u16(33),...u32(~crc),...u32(body.length),...u32(body.length),...u16(name.length),0,0]
+  const local=bytes(u32(0x04034b50),info),central=bytes(u32(0x02014b50),u16(20),info,Array(10).fill(0),u32(offset))
+  entries.push(local,name,body);directory.push(central,name)
+  offset+=local.length+name.length+body.length;size+=central.length+name.length
+ }
+ const n=Object.keys(parts).length
+ return new Blob([...entries,...directory,bytes(u32(0x06054b50),u32(0),u16(n),u16(n),u32(size),u32(offset),u16(0))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+function excelReport(){
+ const ns='http://schemas.openxmlformats.org/',main=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships'
+ const mime='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ const relationships=body=>'<Relationships xmlns="'+ns+'package/2006/relationships">'+body+'</Relationships>'
+ const link=(i,type,target)=>'<Relationship Id="rId'+i+'" Type="'+rel+'/'+type+'" Target="'+target+'"/>'
+ const esc=x=>String(x).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const parts={'_rels/.rels':relationships(link(1,'officeDocument','xl/workbook.xml'))}
+ let sheets='',links='',types=''
+ function override(path,type){types+='<Override PartName="/xl/'+path+'" ContentType="'+mime+type+'+xml"/>'}
+ override('workbook.xml','sheet.main');override('styles.xml','styles')
+ parts['xl/styles.xml']='<styleSheet xmlns="'+main+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF12665E"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" numFmtId="4" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ let i=0
+ for(const [title,rows] of Object.entries(reportTables())){
+  i++
+  const path='worksheets/sheet'+i+'.xml'
+  sheets+='<sheet name="'+title+'" sheetId="'+i+'" r:id="rId'+i+'"/>'
+  links+=link(i,'worksheet',path);override(path,'worksheet')
+  const xml=rows.map((r,j)=>'<row r="'+(j+1)+'">'+r.map((v,k)=>{
+   const ref=String.fromCharCode(65+k)+(j+1)
+   if(typeof v==='number'&&Number.isFinite(v))return '<c r="'+ref+'" s="2"><v>'+v+'</v></c>'
+   if(String(v).length>32767)throw Error('Texte trop long pour Excel en '+title+' '+ref)
+   return '<c r="'+ref+'" s="'+(j<2?1:0)+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'
+  }).join('')+'</row>').join('')
+  parts['xl/'+path]='<worksheet xmlns="'+main+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="34" customWidth="1"/><col min="3" max="3" width="20" customWidth="1"/><col min="4" max="4" width="48" customWidth="1"/><col min="5" max="9" width="19" customWidth="1"/></cols><sheetData>'+xml+'</sheetData></worksheet>'
+ }
+ parts['xl/workbook.xml']='<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'+sheets+'</sheets></workbook>'
+ parts['xl/_rels/workbook.xml.rels']=relationships(links+link(i+1,'styles','styles.xml'))
+ parts['[Content_Types].xml']='<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+types+'</Types>'
+ return pack(parts)
+}
+function exportExcel(){
+ try{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(excelReport())
+  a.download='Rapports-'+active.name.replace(/[^a-z0-9À-ÿ-]/gi,'_')+'-'+active.year+'.xlsx'
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }catch(e){alert(e.message)}
+}
+
+setupFolders();refreshSources();init();resetSim();review();setup14()
+</script></html>
